@@ -1,0 +1,123 @@
+# Tổng kết và giới hạn
+
+Đồ án dùng cùng một quy trình cho cả hai dạng dữ liệu: khảo sát dữ liệu gốc,
+so sánh các phép xử lý, đo tác động và kiểm tra cách đánh giá.
+
+Ở phần chuỗi thời gian, các thí nghiệm nội suy và phân rã toàn chuỗi là hồi cứu.
+Dự báo dùng ma trận riêng với đặc trưng chỉ đọc dữ liệu đến cuối phiên hiện tại,
+chia theo thời gian và đối chiếu dự báo persistence. Cần đọc bảng MAE/RMSE trước
+khi kết luận Random Forest tốt hơn mốc đơn giản.
+
+Ở phần ảnh, chia theo bệnh nhân và nhóm ảnh gần trùng là điều kiện quan trọng
+trước khi so sánh mô hình. Accuracy dễ bị chi phối bởi lớp `No Finding`, nên báo
+cáo thêm F1-macro. Thay đổi kích thước, không gian màu, chuẩn hóa và augmentation
+được so sánh riêng trên cùng danh sách train/test. Các cấu hình chưa hội tụ phải
+được nhìn nhận riêng, không xem thứ hạng của chúng là bằng chứng chắc chắn.
+
+Các kết quả cụ thể nằm trong bảng và biểu đồ ở từng chương, đồng thời được lưu
+thành CSV/PNG trong `results/`. Các bảng này là nguồn để viết nhận xét định lượng,
+không thay bằng số liệu tham khảo của một bài làm khác.
+
+## Kết quả thực nghiệm đã kiểm tra
+
+Chuỗi giá Visa có 1.762 phiên. Trong thí nghiệm che 88 giá trị, linear đạt
+RMSE 0,5026, thấp hơn forward fill 0,7206 và polynomial bậc 2 là 0,6175.
+Đây là khôi phục hồi cứu hai phía, không dùng làm đầu vào dự báo.
+
+Giá gốc chưa được các kiểm định ủng hộ tính dừng: ADF p=0,9527 và KPSS p=0,01
+ở biên bảng tra. Sai phân bậc 1, bậc 2 và log-return được cả ba kiểm định ủng hộ.
+Ưu tiên sai phân bậc 1 thay vì sai phân thêm khi đã đạt mục tiêu tính dừng.
+
+| Mô hình dự báo | MAE | RMSE | Số phiên test |
+| --- | ---: | ---: | ---: |
+| Random Forest | 3,9413 | 4,6854 | 353 |
+| Persistence | 0,7914 | 1,0620 | 353 |
+| Random Forest học thay đổi, chỉ dùng lag | 0,7902 | 1,0661 | 353 |
+| Random Forest học thay đổi, đủ đặc trưng | 0,7902 | 1,0632 | 353 |
+| Chọn bằng validation theo thời gian | 0,7914 | 1,0620 | 353 |
+
+Random Forest dự báo trực tiếp mức giá gặp khó khi giá test vượt miền train.
+Học mức thay đổi đưa RMSE từ 4,6854 xuống 1,0632 với bộ đặc trưng đầy đủ.
+Khi giữ cố định mô hình và tập test, lịch, rolling và STL giảm RMSE khoảng
+0,0029 so với chỉ dùng lag. Mức cải thiện nhỏ và cả hai cấu hình vẫn cao hơn
+persistence về RMSE. Validation chọn trọng số thay đổi bằng 0, nên cấu hình
+được chọn trên train cho kết quả đúng bằng persistence.
+
+Granger còn hai hướng sau hiệu chỉnh FDR: AXP→JPM và MA→AXP, cùng adjusted
+p-value khoảng 0,0481 với năm lag cố định. Kết quả gần mức 0,05 và phụ thuộc
+cấu hình, cần diễn giải thận trọng.
+
+Toàn bộ 7.000 ảnh giữ lại sau kiểm tra file trùng tuyệt đối. Có 212 cặp gần
+trùng theo pHash, liên quan 4,9% số ảnh, được gộp nhóm trước khi chia tập.
+Train có 5.577 ảnh, test có 1.423 ảnh. Lớp lớn nhất gấp khoảng 54,24 lần lớp nhỏ
+nhất, nên Accuracy cần đi cùng F1-macro.
+
+| Kích thước | SSIM trung bình | PSNR trung bình |
+| --- | ---: | ---: |
+| 32×32 | 0,8640 | 26,63 dB |
+| 64×64 | 0,8886 | 29,76 dB |
+| 128×128 | 0,9135 | 32,65 dB |
+
+Chất lượng tái tạo tăng theo kích thước trên mẫu 180 ảnh gốc. PCA 50 thành phần
+giải thích khoảng 90,64% phương sai ở grayscale/RGB/HSV, còn LAB khoảng 90,35%.
+RGB lặp kênh không bổ sung thông tin màu. PCA chuyên sâu trên 7.000 ảnh cần
+46, 120 và 643 thành phần để đạt tương ứng 90%, 95% và 99% phương sai.
+
+Global và per-channel Z-score cho cùng thống kê trên ảnh xám lặp kênh. P-value
+KS đều rất nhỏ vì đổi thang pixel, không chứng minh chất lượng phân loại tăng.
+Giá trị p-value in bằng 0,0 biểu thị giới hạn độ chính xác số, không phải xác
+suất bằng không theo nghĩa toán học.
+ANOVA mật độ cạnh có p-value dưới 0,001 ở cả sáu cấu hình nhưng còn giới hạn
+độc lập theo bệnh nhân và kiểm định nhiều lần.
+Hiệu ứng lớn nhất cũng chỉ giải thích khoảng 1,54% phương sai mật độ cạnh.
+
+Cả 11 cấu hình Logistic Regression hội tụ sau khi quy đổi nhóm pixel thô về
+0–1 và tăng giới hạn vòng lặp. Baseline mới đạt Accuracy 67,25%, so với 60,44%
+ở lần chạy cũ. Cấu hình 32×32 có Accuracy cao nhất trong ablation, 72,87%, còn
+128×128 có F1-macro nhỉnh hơn, 0,1811 so với 0,1785. Dùng 64×64 làm cỡ chuẩn
+cân bằng mức giữ chi tiết ảnh và dung lượng. Ba cách biểu diễn màu có chênh
+lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803 trong lần
+chia này, cần thêm lần chia để kiểm tra độ ổn định.
+
+| Mô hình trên tập test | Accuracy | F1-macro | Balanced accuracy |
+| --- | ---: | ---: | ---: |
+| Logistic Regression chọn bằng validation theo bệnh nhân | 74,21% | 0,1441 | 16,77% |
+| Luôn đoán lớp đa số `No Finding` | 74,14% | 0,1419 | 16,67% |
+
+Validation chọn ảnh cường độ 16×16, C=0,03 và trọng số lớp mặc định. Accuracy
+74,21% chỉ hơn mốc đa số đúng một ảnh trong 1.423 ảnh test. Mô hình này nhận
+đúng một ảnh `Infiltration` và bỏ sót toàn bộ ảnh của bốn lớp bệnh còn lại.
+Một số cấu hình ablation có F1-macro cao hơn dù Accuracy thấp hơn. Kết quả cho
+thấy tối ưu Accuracy trên tập mất cân bằng có thể ưu tiên lớp đa số và chưa
+giải quyết phân loại các lớp hiếm.
+
+## Giới hạn thực nghiệm
+
+- Phạm vi ảnh là mẫu 7.000 ảnh sáu lớp, loại ảnh nhiều nhãn, không đại diện đầy đủ
+  cho 14 bệnh của NIH. Sau lọc file trùng vẫn kiểm tra ngưỡng ít nhất 5.000 ảnh.
+- SSIM/PSNR đo trên 180 ảnh gốc có lưu tên, t-SNE dùng mẫu 1.500 điểm. Histogram
+  và PCA chuyên sâu thực hiện trên toàn tập đã scope.
+- pHash là gợi ý gần trùng. Các ảnh gần trùng được gộp nhóm, chỉ file trùng tuyệt
+  đối mới bị loại tự động.
+- P-value KS trên pixel và ANOVA trên nhiều ảnh cùng bệnh nhân có giới hạn về
+  độc lập quan sát. Các phép so sánh nhiều lần cần được diễn giải thận trọng.
+- Thứ hạng ablation trên một tập test mang tính mô tả. Thí nghiệm tối ưu chọn
+  cấu hình trên ba fold của tập train. Tập test cố định cũng đã dùng để báo cáo
+  phiên bản trước, nên các điểm hiện tại chưa phải xác nhận trên tập ngoài.
+- Granger phản ánh thông tin dự báo có điều kiện trong mô hình đã chọn, không
+  chứng minh nhân quả ngoài thực tế.
+
+## Tài liệu tham khảo
+
+- [Đề bài của môn học](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
+- [NYSE — Kaggle](https://www.kaggle.com/datasets/dgawlik/nyse).
+- [NIH Chest X-rays — Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data).
+- Wang et al. (2017), *ChestX-ray8: Hospital-scale Chest X-ray Database and
+  Benchmarks on Weakly-Supervised Classification and Localization of Common
+  Thorax Diseases*, CVPR.
+- [Statsmodels time series](https://www.statsmodels.org/stable/tsa.html).
+- [Scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html).
+- [OpenCV HOGDescriptor](https://docs.opencv.org/4.x/d5/d33/structcv_1_1HOGDescriptor.html).
+- [Scikit-learn StratifiedGroupKFold](https://scikit-learn.org/1.6/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html).
+- [Phillips–Perron: công thức tham chiếu](https://github.com/bashtage/arch/blob/main/arch/unitroot/unitroot.py).
+- [Jupyter Book 1.x](https://jupyter-book.readthedocs.io/v1/).

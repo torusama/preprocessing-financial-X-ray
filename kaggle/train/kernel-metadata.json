@@ -1,0 +1,13 @@
+{
+  "id": "vtan2405/preprocessing-financial-xray-training",
+  "title": "Preprocessing Financial Xray Training",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["vtan2405/preprocessing-financial-xray-source"],
+  "competition_sources": [],
+  "kernel_sources": ["vtan2405/preprocessing-financial-xray-data/2"]
+}

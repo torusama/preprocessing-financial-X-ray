@@ -1,0 +1,13 @@
+{
+  "id": "vtan2405/preprocessing-financial-xray-data",
+  "title": "Preprocessing Financial Xray Data",
+  "code_file": "prepare_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["dgawlik/nyse", "nih-chest-xrays/data"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,4 @@
+,count,ratio,evaluated_sessions
+zscore,0,0.0,1700
+isolation_forest,85,0.05,1700
+stl_residual,51,0.03,1700

@@ -1,0 +1,50 @@
+{
+  "data": {
+    "kernel": "vtan2405/preprocessing-financial-xray-data/2",
+    "url": "https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data",
+    "sha256": {
+      "data_part_00.zip": "074df9ae0c93c3fcbfcc9d42aca2c4f0ad905157c61cd691d9cdaa961ac95b51",
+      "data_part_01.zip": "54434649de5ecd5bfbe72f04f657e7e8ddc67d30e7a63104c06dca12218de99e",
+      "data_part_02.zip": "1d3a8f5a7e84a21f0dcbca034ef0b24355a104411b8a50ed6a85f42ee838ac76",
+      "data_part_03.zip": "740395508b5e74ea8c756bf3c403c28281252658cbad5b259966dfc6dcc029fe",
+      "data_part_04.zip": "3d347a3044bf4df3184fa3ef914305769c8696bc62d142889bb15d0f5ea84f3b",
+      "data_part_05.zip": "601ec86e381368e0ca430382b9d466d590344ff0a4de086a499d7b628e1ebdcb",
+      "data_part_06.zip": "2daa3814a36d9d8d77c69a2d9b937780e38876e87eeef448ee746e18cd2cb635",
+      "data_part_07.zip": "40bf2b466684d3d68c07a42d90649b9a5acab969c5c7ca7eb20c8c4604b823f4",
+      "data_part_08.zip": "fbad051f0ceb0af30487f2b9313c6b47e533e572a33d765d679c15857c7ae9ca",
+      "data_part_09.zip": "d86717575bce167b2e256fa79ffd06fd58753e0364729de07a9995ee5d53802c",
+      "data_part_10.zip": "193e65994a7899c0d421ae082d00c1dae06a88a74628a95552b3950a0e8382be",
+      "data_part_11.zip": "293620104cd5fb604109388ff932b0f62c6c0ba176dacaff6cd923302eb9c6e3",
+      "data_part_12.zip": "0f25d28b75d5e6a63ba2abe8f72e57268692797b0e1649933f94107632dcecb6",
+      "data_part_13.zip": "d2ca5422bdfd6da40a462413370f58614c4dec63fcd3589623325ccf8abf372a"
+    }
+  },
+  "training": {
+    "kernel": "vtan2405/preprocessing-financial-xray-training/4",
+    "source_dataset": "vtan2405/preprocessing-financial-xray-source/versions/4",
+    "accelerator": "cpu",
+    "seed": 42
+  },
+  "models": {
+    "dataset": "vtan2405/preprocessing-financial-xray-models",
+    "url": "https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models",
+    "sha256": "8c50f1eabe8fe43a0ba7dbea85669d6daa648cf9f7fe68673930b5e8d4afe311",
+    "files": [
+      "random_forest",
+      "random_forest_change",
+      "baseline",
+      "resize_32",
+      "resize_128",
+      "color_rgb",
+      "color_hsv",
+      "color_lab",
+      "norm_minmax_01",
+      "norm_minmax_11",
+      "norm_global_zscore",
+      "norm_channel_zscore",
+      "augmentation",
+      "validated_image_classifier"
+    ],
+    "version": 2
+  }
+}

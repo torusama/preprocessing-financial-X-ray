@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.jupyter_cache/
+book/_build/
+data/
+models/
+artifacts/
+kaggle.json
+credentials.json
+access_token
+.env
+logs/
+*.log

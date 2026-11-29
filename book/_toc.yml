@@ -1,0 +1,26 @@
+format: jb-book
+root: index
+parts:
+  - caption: Chuỗi thời gian tài chính
+    chapters:
+      - file: time_series/01_eda
+      - file: time_series/02_interpolation
+      - file: time_series/03_stationarity
+      - file: time_series/04_decomposition
+      - file: time_series/05_feature_extraction
+      - file: time_series/06_anomaly_detection
+      - file: time_series/07_forecasting
+      - file: time_series/08_granger_causality
+  - caption: Ảnh X-quang ngực
+    chapters:
+      - file: image/01_eda
+      - file: image/02_resizing
+      - file: image/03_color_space
+      - file: image/04_normalization
+      - file: image/05_augmentation
+      - file: image/06_ablation_study
+      - file: image/07_pca
+      - file: image/08_edge_detection
+  - caption: Tổng kết
+    chapters:
+      - file: report

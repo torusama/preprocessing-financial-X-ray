@@ -1,0 +1,4 @@
+,zscore,isolation_forest,stl_residual
+zscore,1.0,0.0,0.0
+isolation_forest,0.0,1.0,0.05426356589147287
+stl_residual,0.0,0.05426356589147287,1.0
