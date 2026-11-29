@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14. Ablation Study &#8212; Tiền xử lý dữ liệu tài chính và ảnh X-quang</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'image/06_ablation_study';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="15. PCA và trực quan hóa đặc trưng ảnh" href="07_pca.html" />
+    <link rel="prev" title="13. Tăng cường dữ liệu" href="05_augmentation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Tiền xử lý dữ liệu tài chính và ảnh X-quang</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Tiền xử lý dữ liệu tài chính và ảnh X-quang
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chuỗi thời gian tài chính</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../time_series/01_eda.html">1. Khám phá chuỗi giá tài chính</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/02_interpolation.html">2. So sánh nội suy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/03_stationarity.html">3. Kiểm định tính dừng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/04_decomposition.html">4. Phân rã chuỗi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/05_feature_extraction.html">5. Trích xuất đặc trưng thời gian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/06_anomaly_detection.html">6. Phát hiện dị thường</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/07_forecasting.html">7. Ma trận đặc trưng và dự báo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/08_granger_causality.html">8. Kiểm định Granger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Ảnh X-quang ngực</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_eda.html">9. Khám phá ảnh X-quang</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_resizing.html">10. Kích thước và chất lượng ảnh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_color_space.html">11. Không gian màu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_normalization.html">12. Chuẩn hóa và kiểm định KS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_augmentation.html">13. Tăng cường dữ liệu</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">14. Ablation Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_pca.html">15. PCA và trực quan hóa đặc trưng ảnh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_edge_detection.html">16. Phát hiện cạnh và ANOVA</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng kết</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../report.html">Tổng kết và giới hạn</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/torusama/preprocessing-financial-X-ray" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/image/06_ablation_study.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>14. Ablation Study</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ablation-study">
+<h1>14. Ablation Study<a class="headerlink" href="#ablation-study" title="Link to this heading">#</a></h1>
+<p>Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy và F1-macro cùng cờ hội tụ.</p>
+<section id="chuan-bi">
+<h2>Chuẩn bị<a class="headerlink" href="#chuan-bi" title="Link to this heading">#</a></h2>
+<p>Mỗi chương tự nạp dữ liệu và không dùng biến của chương khác. Code hỗ trợ nằm trong <code class="docutils literal notranslate"><span class="pre">src/</span></code>, có chú thích tiếng Việt. Seed bằng 42. Thông báo và tên cột kết quả dùng tiếng Anh.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="c1"># giới hạn số luồng để máy không bị quá tải khi chạy nhiều phép tính</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OMP_NUM_THREADS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPENBLAS_NUM_THREADS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MKL_NUM_THREADS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2"</span>
+
+<span class="n">project_root</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="p">(</span><span class="n">project_root</span> <span class="o">/</span> <span class="s2">"src"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">project_root</span> <span class="o">==</span> <span class="n">project_root</span><span class="o">.</span><span class="n">parent</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">"Run this notebook inside the project repository."</span><span class="p">)</span>
+    <span class="n">project_root</span> <span class="o">=</span> <span class="n">project_root</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">project_root</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">project_root</span><span class="p">))</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_directories</span>
+
+<span class="n">create_directories</span><span class="p">()</span>
+
+<span class="c1"># hiển thị hình ngay trong notebook kể cả khi chạy từ môi trường build tự động</span>
+<span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="n">run_line_magic</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">,</span> <span class="s2">"inline"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># chuẩn bị manifest có nhãn, bệnh nhân, nhóm gần trùng và tập train hoặc test</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">src.image</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">image_processing</span>
+
+<span class="n">image_manifest</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">prepare_images</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scoped images: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Scoped images: 7000
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="thuc-nghiem">
+<h2>Thực nghiệm<a class="headerlink" href="#thuc-nghiem" title="Link to this heading">#</a></h2>
+<p>Các bảng được in trực tiếp và lưu trong <code class="docutils literal notranslate"><span class="pre">results/metrics/</span></code>. Hình được lưu trong <code class="docutils literal notranslate"><span class="pre">results/figures/</span></code>. Không thay số đo bằng giá trị giả định.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dùng model công khai đã train nếu có, chỉ train lại khi retrain=True</span>
+<span class="n">ablation_scores</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">run_ablation</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">,</span> <span class="n">retrain</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: baseline
+{'experiment': 'baseline', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': 0.1725428328358217, 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: resize_32
+{'experiment': 'resize_32', 'size': 32, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.7287420941672523, 'f1_macro': 0.1785096000333696, 'converged': True, 'iterations': 250, 'train_count': 5577, 'test_count': 1423}
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: resize_128
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'resize_128', 'size': 128, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6542515811665496, 'f1_macro': 0.1810520903786794, 'converged': True, 'iterations': 531, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: color_rgb
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_rgb', 'size': 64, 'color_space': 'rgb', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6591707659873507, 'f1_macro': 0.1727985666815454, 'converged': True, 'iterations': 517, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: color_hsv
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_hsv', 'size': 64, 'color_space': 'hsv', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6767392832044975, 'f1_macro': 0.17236847266967747, 'converged': True, 'iterations': 515, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: color_lab
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_lab', 'size': 64, 'color_space': 'lab', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6858749121574139, 'f1_macro': 0.17163031351318972, 'converged': True, 'iterations': 676, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: norm_minmax_01
+{'experiment': 'norm_minmax_01', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_01', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': 0.1725428328358217, 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: norm_minmax_11
+{'experiment': 'norm_minmax_11', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_11', 'augmentation': False, 'accuracy': 0.6261419536191145, 'f1_macro': 0.18138038191598563, 'converged': True, 'iterations': 375, 'train_count': 5577, 'test_count': 1423}
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: norm_global_zscore
+{'experiment': 'norm_global_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'global_zscore', 'augmentation': False, 'accuracy': 0.5959241040056219, 'f1_macro': 0.1803841055181942, 'converged': True, 'iterations': 536, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: norm_channel_zscore
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'norm_channel_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'channel_zscore', 'augmentation': False, 'accuracy': 0.5952213633169361, 'f1_macro': 0.18158541240680717, 'converged': True, 'iterations': 579, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: augmentation
+{'experiment': 'augmentation', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': True, 'accuracy': 0.685172171468728, 'f1_macro': 0.18027835105818193, 'converged': True, 'iterations': 550, 'train_count': 11154, 'test_count': 1423}
+                     size color_space   normalization  augmentation  accuracy  f1_macro  converged  iterations  train_count  test_count
+experiment                                                                                                                             
+baseline               64   grayscale            none         False  0.672523  0.172543       True         491         5577        1423
+resize_32              32   grayscale            none         False  0.728742  0.178510       True         250         5577        1423
+resize_128            128   grayscale            none         False  0.654252  0.181052       True         531         5577        1423
+color_rgb              64         rgb            none         False  0.659171  0.172799       True         517         5577        1423
+color_hsv              64         hsv            none         False  0.676739  0.172368       True         515         5577        1423
+color_lab              64         lab            none         False  0.685875  0.171630       True         676         5577        1423
+norm_minmax_01         64   grayscale       minmax_01         False  0.672523  0.172543       True         491         5577        1423
+norm_minmax_11         64   grayscale       minmax_11         False  0.626142  0.181380       True         375         5577        1423
+norm_global_zscore     64   grayscale   global_zscore         False  0.595924  0.180384       True         536         5577        1423
+norm_channel_zscore    64   grayscale  channel_zscore         False  0.595221  0.181585       True         579         5577        1423
+augmentation           64   grayscale            none          True  0.685172  0.180278       True         550        11154        1423
+</pre></div>
+</div>
+<img alt="../_images/cefc7ee024019d9815c64ad87fdc2effe0c93ee440ecbaf15cadc831b02d9208.png" src="../_images/cefc7ee024019d9815c64ad87fdc2effe0c93ee440ecbaf15cadc831b02d9208.png" />
+</div>
+</div>
+</section>
+<section id="phan-tich-va-gioi-han">
+<h2>Phân tích và giới hạn<a class="headerlink" href="#phan-tich-va-gioi-han" title="Link to this heading">#</a></h2>
+<p>Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ.</p>
+<p>Ở thí nghiệm tối ưu riêng, HOG gom hướng gradient theo vùng và chuẩn hóa các histogram theo khối. Ta thử HOG, độ sáng ảnh 16×16 và kết hợp cả hai. Chọn C, biểu diễn và trọng số lớp bằng ba fold validation phân tầng theo nhóm bệnh nhân, xếp hạng Accuracy rồi F1-macro. Sau đó huấn luyện cấu hình đã chọn trên toàn bộ train và báo điểm test cùng mốc lớp đa số.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># đối chiếu từng cấu hình với baseline và chỉ xếp hạng cấu hình đã hội tụ</span>
+<span class="n">baseline_f1</span> <span class="o">=</span> <span class="n">ablation_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"f1_macro"</span><span class="p">]</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">ablation_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"converged"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The baseline did not converge. Deltas are descriptive and do not establish preprocessing benefits."</span><span class="p">)</span>
+<span class="n">f1_changes</span> <span class="o">=</span> <span class="n">ablation_scores</span><span class="p">[</span><span class="s2">"f1_macro"</span><span class="p">]</span> <span class="o">-</span> <span class="n">baseline_f1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"F1-macro change relative to baseline:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f1_changes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Non-converged configurations:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ablation_scores</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">~</span><span class="n">ablation_scores</span><span class="p">[</span><span class="s2">"converged"</span><span class="p">]]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="c1"># đánh giá model đã chọn qua validation, tách khỏi các đối chứng</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.image_validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_validated_classifier</span>
+<span class="n">validated_scores</span> <span class="o">=</span> <span class="n">run_validated_classifier</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F1-macro change relative to baseline:
+experiment
+baseline               0.000000
+resize_32              0.005967
+resize_128             0.008509
+color_rgb              0.000256
+color_hsv             -0.000174
+color_lab             -0.000913
+norm_minmax_01         0.000000
+norm_minmax_11         0.008838
+norm_global_zscore     0.007841
+norm_channel_zscore    0.009043
+augmentation           0.007736
+Non-converged configurations:
+[]
+         features     C class_weight  accuracy  f1_macro  converged
+0       intensity  0.03         none  0.744128  0.144061       True
+1             hog  0.03         none  0.744128  0.142245       True
+2   hog_intensity  0.03         none  0.743590  0.146107       True
+3       intensity  0.30         none  0.741259  0.150890       True
+4             hog  0.30         none  0.738569  0.169592       True
+5       intensity  3.00         none  0.735700  0.163867       True
+6   hog_intensity  0.30         none  0.733728  0.178911       True
+7             hog  3.00         none  0.686928  0.200643       True
+8   hog_intensity  3.00         none  0.681191  0.203615       True
+9   hog_intensity  3.00     balanced  0.510490  0.237024       True
+10            hog  3.00     balanced  0.500628  0.236949       True
+11  hog_intensity  0.30     balanced  0.410974  0.221207       True
+12            hog  0.30     balanced  0.395374  0.217443       True
+13  hog_intensity  0.03     balanced  0.300161  0.196607       True
+14            hog  0.03     balanced  0.290120  0.187818       True
+15      intensity  3.00     balanced  0.274162  0.170391       True
+16      intensity  0.30     balanced  0.244576  0.169045       True
+17      intensity  0.03     balanced  0.196342  0.150926       True
+Selected using training-patient validation: {'features': 'intensity', 'C': 0.03, 'class_weight': 'none', 'accuracy': 0.7441276672045902, 'f1_macro': 0.14406074813813688, 'converged': True}
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              precision    recall  f1-score      support
+Atelectasis    0.000000  0.000000  0.000000    69.000000
+Cardiomegaly   0.000000  0.000000  0.000000    17.000000
+Effusion       0.000000  0.000000  0.000000    71.000000
+Infiltration   1.000000  0.006410  0.012739   156.000000
+No Finding     0.741913  1.000000  0.851837  1055.000000
+Nodule         0.000000  0.000000  0.000000    55.000000
+accuracy       0.742094  0.742094  0.742094     0.742094
+macro avg      0.290319  0.167735  0.144096  1423.000000
+weighted avg   0.659675  0.742094  0.632941  1423.000000
+                    accuracy  f1_macro  balanced_accuracy
+model                                                    
+validated_logistic  0.742094  0.144096           0.167735
+majority            0.741391  0.141916           0.166667
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./image"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05_augmentation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">13. Tăng cường dữ liệu</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="07_pca.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">15. PCA và trực quan hóa đặc trưng ảnh</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Võ Tấn An — 24127318
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
