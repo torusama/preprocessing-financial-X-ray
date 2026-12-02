@@ -152,9 +152,9 @@ python -m notebook
 ```
 
 Chọn kernel Python của `.venv`, mở notebook trong `book/`. Mỗi chương tự nạp dữ
-liệu và không phụ thuộc biến của chương trước. Hàm hỗ trợ ở `src/` có comment
-một dòng tiếng Việt bắt đầu bằng chữ thường, thông báo `print` dùng tiếng Anh.
-Code không dùng dấu chấm phẩy.
+liệu và không phụ thuộc biến của chương trước. Mỗi notebook trình bày thiết kế,
+lệnh chạy, bảng và hình kết quả, sau đó phân tích các giới hạn. Mục **Nhật ký
+thực thi và số liệu chi tiết** có thể mở để đọc toàn bộ thông báo từ code.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -167,7 +167,8 @@ dừng khi có cảnh báo của trình dựng book.
 HTML ở `book/_build/html/index.html`. Build phần ảnh cần nhiều thời gian hơn
 chuỗi thời gian. SSIM/PSNR đo trên **180 ảnh gốc** có lưu danh sách mẫu, t-SNE
 dùng tối đa 1.500 điểm. Histogram, PCA chuyên sâu và ablation dùng toàn bộ scope.
-Không ghi kết quả chất lượng trên mẫu thành kết quả đo trên toàn bộ ảnh.
+Trong đối chứng bổ sung, PCA chỉ fit trên train. Mật độ cạnh được tính riêng
+cho từng ảnh từ sáu cấu hình Sobel, Prewitt và Canny.
 
 ## Cấu trúc
 

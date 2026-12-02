@@ -205,19 +205,21 @@ def compare_decomposition(series):
         "multiplicative": seasonal_decompose(series, model="multiplicative", period=5),
         "stl": STL(series, period=5, robust=True).fit(),
     }
-    rows = []
+    errors = {}
     for name, result in decompositions.items():
         if name == "multiplicative":
-            error = series - result.trend * result.seasonal
+            errors[name] = series - result.trend * result.seasonal
         else:
-            error = result.resid
-        valid = error.notna()
-        ratio = error[valid].var() / series[valid].var()
+            errors[name] = result.resid
+    common_errors = pd.DataFrame(errors).dropna()
+    ratios = common_errors.var() / series.loc[common_errors.index].var()
+    rows = []
+    for name, result in decompositions.items():
         rows.append(
             {
                 "method": name,
-                "residual_variance_ratio": ratio,
-                "valid_sessions": valid.sum(),
+                "residual_variance_ratio": ratios[name],
+                "valid_sessions": len(common_errors),
                 "period": 5,
             }
         )

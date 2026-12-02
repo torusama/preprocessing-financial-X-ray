@@ -10,7 +10,7 @@ from sklearn.decomposition import PCA
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.manifold import TSNE
-from sklearn.metrics import accuracy_score, balanced_accuracy_score, precision_recall_fscore_support
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score, precision_recall_fscore_support
 from sklearn.model_selection import GroupShuffleSplit
 
 from src.common import ROOT, SEED, save_table, save_figure, save_model, load_model, file_sha256
@@ -19,6 +19,9 @@ from src.data_loader import load_image_metadata
 
 # dùng một luồng OpenCV để không tranh tài nguyên với scikit-learn
 cv2.setNumThreads(1)
+ABLATION_LOGISTIC_SETTINGS = {
+    "C": 1.0, "solver": "lbfgs", "max_iter": 3000, "tol": 0.001, "random_state": SEED,
+}
 
 
 # đọc ảnh qua mảng byte để hỗ trợ đường dẫn tiếng Việt trên Windows
@@ -184,7 +187,8 @@ def run_image_eda():
     manifest = assign_split(statistics, pairs)
     class_counts = statistics["label"].value_counts().rename("count").to_frame()
     class_counts["ratio"] = class_counts["count"] / len(statistics)
-    imbalance = class_counts["count"].max() / class_counts["count"].min()
+    class_counts["ratio_to_smallest"] = class_counts["count"] / class_counts["count"].min()
+    imbalance = class_counts["ratio_to_smallest"].max()
     save_table(class_counts, "image_classes")
     print(f"Largest-to-smallest class ratio: {imbalance:.3f}")
     print(f"Class imbalance above 3: {imbalance > 3}")
@@ -561,9 +565,7 @@ def fit_image_model(manifest, size, color_space, normalization, augmentation, na
             augmented /= input_scale
             train_values = np.concatenate([train_values, augmented.reshape(len(augmented), -1)])
             train_labels = np.concatenate([train_labels, train_labels])
-        model = LogisticRegression(
-            C=1.0, solver="lbfgs", max_iter=3000, tol=0.001, random_state=SEED
-        )
+        model = LogisticRegression(**ABLATION_LOGISTIC_SETTINGS)
         print(f"Training model: {name}", flush=True)
         # in và lưu lại cờ hội tụ để không che lỗi tối ưu
         with warnings.catch_warnings(record=True) as caught:
@@ -729,9 +731,8 @@ def edge_map(image, method, threshold):
     return magnitude > threshold
 
 
-# đo mật độ cạnh cho sáu cấu hình và so sánh lớp bằng ANOVA một chiều
-def compare_edges(manifest):
-    images = load_resized_images(manifest)
+# tính cùng sáu đặc trưng mật độ cạnh cho ANOVA và đối chứng phân loại
+def edge_density_features(images):
     configurations = [
         ("sobel", 0.15),
         ("sobel", 0.30),
@@ -740,25 +741,22 @@ def compare_edges(manifest):
         ("canny", (50, 100)),
         ("canny", (100, 200)),
     ]
-    rows = []
+    densities = {}
     examples = []
     for method, threshold in configurations:
         name = f"{method}_{threshold}"
-        density_values = []
-        for image in images:
-            density_values.append(edge_map(image, method, threshold).mean())
-        densities = np.array(density_values)
+        densities[name] = [edge_map(image, method, threshold).mean() for image in images]
         examples.append((name, edge_map(images[0], method, threshold)))
-        for position, density in enumerate(densities):
-            rows.append(
-                {
-                    "configuration": name,
-                    "image": manifest.iloc[position]["image"],
-                    "label": manifest.iloc[position]["label"],
-                    "edge_density": density,
-                }
-            )
-    details = pd.DataFrame(rows)
+    return pd.DataFrame(densities), examples
+
+
+# đo mật độ cạnh cho sáu cấu hình và so sánh lớp bằng ANOVA một chiều
+def compare_edges(manifest):
+    images = load_resized_images(manifest)
+    densities, examples = edge_density_features(images)
+    details = pd.concat([manifest[["image", "label"]].reset_index(drop=True), densities], axis=1)
+    details = details.melt(id_vars=["image", "label"], var_name="configuration", value_name="edge_density")
+    details = details[["configuration", "image", "label", "edge_density"]]
     details.to_csv(ROOT / "results/metrics/image_edge_details.csv", index=False)
     tests = []
     for name, group in details.groupby("configuration"):
@@ -789,3 +787,43 @@ def compare_edges(manifest):
     plt.legend(fontsize=7)
     save_figure("image_edge_density")
     return save_table(pd.DataFrame(tests).set_index("configuration"), "image_edge_anova")
+
+
+# so sánh pixel với PCA và mật độ cạnh bằng cùng mô hình và tập test
+def compare_advanced_ablation(manifest, baseline):
+    images = load_resized_images(manifest)
+    train_mask = manifest["split"].eq("train").to_numpy()
+    train_labels = manifest.loc[train_mask, "label"]
+    test_labels = manifest.loc[~train_mask, "label"]
+    pixels = images.reshape(len(images), -1).astype(np.float32) / 255
+    train_pixels = pixels[train_mask]
+    pca = PCA(n_components=50, svd_solver="randomized", random_state=SEED)
+    train_pca = pca.fit_transform(train_pixels)
+    test_pca = pca.transform(pixels[~train_mask])
+    densities, _ = edge_density_features(images)
+    rows = [{
+        "representation": "pixels_64",
+        "features": pixels.shape[1],
+        **baseline[["accuracy", "f1_macro", "balanced_accuracy", "converged"]].to_dict(),
+    }]
+    alternatives = [
+        ("pca_50", train_pca, test_pca),
+        ("edge_densities", densities.loc[train_mask], densities.loc[~train_mask]),
+    ]
+    for name, train_values, test_values in alternatives:
+        model = LogisticRegression(**ABLATION_LOGISTIC_SETTINGS)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ConvergenceWarning)
+            model.fit(train_values, train_labels)
+        for warning in caught:
+            print(f"Training warning ({name}): {warning.message}")
+        predicted = model.predict(test_values)
+        rows.append({
+            "representation": name,
+            "features": train_values.shape[1],
+            "accuracy": accuracy_score(test_labels, predicted),
+            "f1_macro": f1_score(test_labels, predicted, average="macro"),
+            "balanced_accuracy": balanced_accuracy_score(test_labels, predicted),
+            "converged": not any(issubclass(w.category, ConvergenceWarning) for w in caught),
+        })
+    return save_table(pd.DataFrame(rows).set_index("representation"), "image_ablation_advanced")

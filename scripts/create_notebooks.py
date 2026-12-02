@@ -26,6 +26,8 @@ if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
 from src.common import create_directories
+from src.notebook import read_metrics, show_run, show_table
+from IPython.utils.capture import capture_output
 
 create_directories()
 
@@ -45,8 +47,114 @@ IMAGE_SETUP = """
 import src.image as image_processing
 
 image_manifest = image_processing.prepare_images()
-print(f"Scoped images: {len(image_manifest)}")
 """
+
+
+PRESENTATION = {
+    "time_series/01_eda.ipynb": (
+        "Giá Visa có xu hướng dài hạn, nhịp tuần hay mức biến động thay đổi theo thời gian?",
+        '''
+        annual = read_metrics("ts_eda_by_year").rename(columns={
+            "last_close": "Giá cuối năm", "daily_log_return_std": "Độ lệch chuẩn log-return"
+        })
+        show_table(annual, "Giá cuối năm và biến động ngày")
+        show_table(read_metrics("ts_eda_lag_summary"), "Tự tương quan của giá và log-return")
+        ''',
+    ),
+    "time_series/02_interpolation.ipynb": (
+        "Khi che 5% quan sát, phép nội suy nào khôi phục giá Visa sát nhất?",
+        'show_table(interpolation_scores.sort_values("rmse"), "Sai số và Ljung–Box trên 88 điểm bị che")',
+    ),
+    "time_series/03_stationarity.ipynb": (
+        "Biến đổi nào khiến cả ADF, KPSS và Phillips–Perron cùng ủng hộ tính dừng?",
+        '''
+        pvalues = stationarity_scores[["adf_pvalue", "kpss_pvalue", "pp_pvalue", "stationary_agreement"]]
+        show_table(pvalues.rename(columns={
+            "adf_pvalue": "p ADF", "kpss_pvalue": "p KPSS", "pp_pvalue": "p PP",
+            "stationary_agreement": "Cùng ủng hộ tính dừng",
+        }), "Kết quả ở mức ý nghĩa 0,05")
+        ''',
+    ),
+    "time_series/04_decomposition.ipynb": (
+        "Mô hình cộng, nhân và STL giữ lại bao nhiêu phương sai trong phần dư?",
+        '''
+        show_table(decomposition_scores, "Tỉ lệ phương sai phần dư trên cùng tập phiên")
+        show_table(components[["close", "deseasonalized", "detrended"]].tail(), "Năm phiên cuối sau phân rã STL")
+        ''',
+    ),
+    "time_series/05_feature_extraction.ipynb": (
+        "Có thể mã hóa lịch và lịch sử giá như thế nào khi dự báo phiên kế tiếp?",
+        '''
+        calendar_columns = ["weekday_sin", "weekday_cos", "month_sin", "month_cos", "before_holiday", "business_month_end"]
+        show_table(features[calendar_columns].tail(), "Ví dụ mã hóa chu kỳ và sự kiện lịch")
+        show_table(features.filter(regex=r"_21$").tail(), "Thống kê trượt 21 phiên")
+        ''',
+    ),
+    "time_series/06_anomaly_detection.ipynb": (
+        "Ba phương pháp gắn cờ bao nhiêu phiên và chúng đồng ý với nhau ở mức nào?",
+        '''
+        show_table(anomaly_scores, "Số phiên gắn cờ theo phương pháp")
+        show_table(read_metrics("ts_anomaly_jaccard"), "Độ chồng lấn Jaccard")
+        cases = read_metrics("ts_anomaly_cases")
+        show_table(cases[["visa_log_return_pct", "peer_median_log_return_pct", "peer_same_direction"]],
+                   "Biến động Visa và ba mã đối chiếu ở các phiên được thảo luận")
+        ''',
+    ),
+    "time_series/07_forecasting.ipynb": (
+        "Đặc trưng tiền xử lý có giúp Random Forest dự báo tốt hơn lấy giá phiên hiện tại?",
+        'show_table(forecast_scores, "MAE và RMSE trên cùng 353 phiên test")',
+    ),
+    "time_series/08_granger_causality.ipynb": (
+        "Lịch sử của mã nào bổ sung thông tin dự báo cho mã khác sau hiệu chỉnh nhiều kiểm định?",
+        '''
+        granger_matrix = granger_scores.pivot(index="source", columns="target", values="adjusted_pvalue")
+        show_table(granger_matrix, "P-value sau hiệu chỉnh FDR · hàng nguồn, cột đích")
+        ''',
+    ),
+    "image/01_eda.ipynb": (
+        "Bộ ảnh lệch lớp đến mức nào và cần gom những ảnh nào trước khi chia tập?",
+        '''
+        show_table(class_counts.rename(columns={
+            "count": "Số ảnh", "ratio": "Tỉ lệ trong mẫu", "ratio_to_smallest": "Gấp lớp ít nhất"
+        }), "Sáu lớp trong mẫu NIH")
+        show_table(duplicate_summary.T.rename(columns={0: "Giá trị"}), "Kiểm kê ảnh trùng và gần trùng")
+        show_table(read_metrics("image_split"), "Số ảnh theo lớp sau khi chia nhóm bệnh nhân")
+        ''',
+    ),
+    "image/02_resizing.ipynb": (
+        "Giảm độ phân giải làm mất bao nhiêu chi tiết so với ảnh gốc?",
+        'show_table(resize_scores, "SSIM và PSNR trên 180 ảnh gốc")',
+    ),
+    "image/03_color_space.ipynb": (
+        "Biểu diễn nào giữ được nhiều phương sai nhất với 50 thành phần chính?",
+        'show_table(color_scores, "Phương sai giữ lại và số chiều đầu vào theo không gian màu")',
+    ),
+    "image/04_normalization.ipynb": (
+        "Bốn cách chuẩn hóa thay đổi phân phối pixel ra sao?",
+        'show_table(normalization_scores, "Thống kê KS và p-value trước và sau chuẩn hóa")',
+    ),
+    "image/05_augmentation.ipynb": (
+        "Ảnh tăng cường dịch chuyển ra sao trong cùng phép chiếu t-SNE với ảnh gốc?",
+        'show_table(augmentation_sample, "Tọa độ trước và sau của năm ảnh minh họa")',
+    ),
+    "image/06_ablation_study.ipynb": (
+        "Khi chỉ đổi một bước xử lý, chỉ số phân loại và khả năng nhận diện từng lớp thay đổi ra sao?",
+        '''
+        show_table(ablation_scores[["accuracy", "f1_macro", "balanced_accuracy", "converged"]],
+                   "11 cấu hình Logistic Regression trên cùng tập test")
+        show_table(advanced_scores, "Đối chứng bổ sung với PCA và mật độ cạnh")
+        show_table(validated_scores, "Mô hình đã chọn trên validation và mốc lớp đa số")
+        ''',
+    ),
+    "image/07_pca.ipynb": (
+        "Cần bao nhiêu thành phần để giữ 90%, 95% và 99% phương sai của ảnh?",
+        'show_table(pca_thresholds, "Số thành phần theo ngưỡng phương sai tích lũy")',
+    ),
+    "image/08_edge_detection.ipynb": (
+        "Mật độ cạnh có khác giữa các lớp và mức khác biệt lớn đến đâu?",
+        'show_table(edge_scores, "ANOVA và kích thước hiệu ứng của sáu cấu hình")',
+    ),
+}
 
 
 # ghi một chương độc lập có lý thuyết, lệnh chạy và phần phân tích
@@ -58,21 +166,22 @@ def write_notebook(path, title, theory, setup, code, discussion, interpretation=
         "name": "python3",
     }
     notebook.metadata["language_info"] = {"name": "python", "version": "3.11"}
+    question, presentation = PRESENTATION[path]
+    title = title.split(". ", 1)[1]
+    initialization = BOOTSTRAP.strip() + "\n\n" + textwrap.dedent(setup).strip()
+    experiment = textwrap.dedent(code).strip()
+    if interpretation:
+        experiment += "\n\n" + textwrap.dedent(interpretation).strip()
+    experiment = "with capture_output(stderr=False) as experiment_run:\n" + textwrap.indent(experiment, "    ")
+    presentation = textwrap.dedent(presentation).strip() + "\nshow_run(experiment_run)"
     notebook.cells = [
-        nbformat.v4.new_markdown_cell(f"# {title}\n\n{theory}"),
-        nbformat.v4.new_markdown_cell(
-            "## Chuẩn bị\n\nMỗi chương tự nạp dữ liệu và không dùng biến của chương khác. Code hỗ trợ nằm trong `src/`, có chú thích tiếng Việt. Seed bằng 42. Thông báo và tên cột kết quả dùng tiếng Anh."
-        ),
-        nbformat.v4.new_code_cell(textwrap.dedent(BOOTSTRAP).strip()),
-        nbformat.v4.new_code_cell(textwrap.dedent(setup).strip()),
-        nbformat.v4.new_markdown_cell(
-            "## Thực nghiệm\n\nCác bảng được in trực tiếp và lưu trong `results/metrics/`. Hình được lưu trong `results/figures/`. Không thay số đo bằng giá trị giả định."
-        ),
-        nbformat.v4.new_code_cell(textwrap.dedent(code).strip()),
+        nbformat.v4.new_markdown_cell(f"# {title}\n\n**{question}**\n\n## Thiết kế thực nghiệm\n\n{theory}"),
+        nbformat.v4.new_code_cell(initialization, metadata={"tags": ["hide-input"]}),
+        nbformat.v4.new_code_cell(experiment),
+        nbformat.v4.new_markdown_cell("## Kết quả"),
+        nbformat.v4.new_code_cell(presentation, metadata={"tags": ["hide-input"]}),
         nbformat.v4.new_markdown_cell(f"## Phân tích và giới hạn\n\n{discussion}"),
     ]
-    if interpretation:
-        notebook.cells.append(nbformat.v4.new_code_cell(textwrap.dedent(interpretation).strip()))
     output_path = ROOT / "book" / path
     output_path.parent.mkdir(parents=True, exist_ok=True)
     nbformat.write(notebook, output_path)
@@ -89,7 +198,7 @@ def create_time_series_notebooks():
         # kiểm kê thời gian, giá trị thiếu, phân phối và cấu trúc tự tương quan
         summary = time_series.run_eda(prices)
         """,
-        "Giá Visa cuối năm tăng từ 17,59 năm 2010 lên 78,02 năm 2016. Các đường trung bình trượt cùng đi lên và ACF của mức giá vẫn khoảng 0,993 ở lag 20. ACF của log-return ở lag 5, 10 và 20 lần lượt là −0,051, 0,004 và 0,037, nên chưa thấy nhịp tuần lặp lại rõ ràng. Nhiễu quanh xu hướng thay đổi theo thời gian. Độ lệch chuẩn log-return ngày khoảng 2,08% năm 2010 và 1,35% năm 2016. Các kiểm định ở chương 3 kiểm tra tính dừng chính thức.",
+        "Giá Visa cuối năm tăng từ 17,59 năm 2010 lên 78,02 năm 2016. Các đường trung bình trượt cùng đi lên và ACF của mức giá vẫn khoảng 0,993 ở lag 20. ACF của log-return ở lag 5, 10 và 20 lần lượt là −0,051, 0,004 và 0,037, nên chưa thấy nhịp tuần lặp lại rõ ràng.\n\nNhiễu quanh xu hướng thay đổi theo thời gian. Độ lệch chuẩn log-return ngày khoảng 2,08% năm 2010 và 1,35% năm 2016. Chương kiểm định tính dừng kiểm tra nhận định này bằng ADF, KPSS và Phillips–Perron.",
         """
         # lượng hóa chênh lệch giá đầu cuối và mức biến động hai nửa chuỗi
         price_change = visa_close.iloc[-1] / visa_close.iloc[0] - 1
@@ -125,7 +234,7 @@ def create_time_series_notebooks():
         # kiểm định lại sau từng phép biến đổi và giữ cảnh báo giới hạn p-value
         stationarity_scores = time_series.compare_stationarity(visa_close)
         """,
-        "Cột `stationary_agreement` chỉ đúng khi cả ba kiểm định ủng hộ tính dừng theo quy tắc trên. KPSS có thể trả về p-value ở biên bảng tra, cần giữ cảnh báo. Log/Box–Cox chủ yếu ổn định thang đo, không bảo đảm loại bỏ xu hướng. Box–Cox được fit toàn chuỗi trong phân tích hồi cứu và không được tái sử dụng trong mô hình dự báo.",
+        "Sai phân bậc 1, sai phân bậc 2 và log-return đều được ba kiểm định ủng hộ. Sai phân bậc 1 đạt mục tiêu với ít phép biến đổi nhất. Log và Box–Cox thay đổi thang đo nhưng vẫn giữ xu hướng trong chuỗi mức giá.\n\nMột số giá trị KPSS chạm biên bảng tra. Nhật ký bên dưới các hình giữ cảnh báo và hướng của giới hạn. P-value in bằng 0 ở ADF hoặc PP biểu thị giới hạn độ chính xác số.",
         """
         # in các phép biến đổi được cả ba kiểm định ủng hộ
         accepted = stationarity_scores.index[stationarity_scores["stationary_agreement"]].tolist()
@@ -141,7 +250,7 @@ def create_time_series_notebooks():
         # lưu các thành phần và so sánh sai số theo đơn vị giá gốc
         decomposition_scores, components = time_series.compare_decomposition(visa_close)
         """,
-        "Tỉ lệ phần dư nhỏ cho biết phân rã mô tả chuỗi tốt hơn trong mẫu, không tự chứng minh khả năng dự báo. STL trên toàn chuỗi đọc cả dữ liệu hai phía nên chỉ dùng EDA/dị thường hồi cứu. Chương dự báo sẽ tính lại điểm cuối STL trên cửa sổ quá khứ để tránh rò rỉ. Hai phương pháp seasonal_decompose có điểm biên không xác định và bảng báo số phiên hợp lệ.",
+        "Trên cùng 1.758 phiên hợp lệ, phân rã cộng có tỉ lệ phương sai phần dư thấp nhất (0,0004214), sát mô hình nhân (0,0004222). STL robust có tỉ lệ 0,0009509. Khi phần dư chứa biến động mạnh, robust STL có thể để lại nhiều phương sai hơn vì xu hướng bớt bị kéo theo các phiên bất thường.\n\nCác tỉ lệ này đánh giá khả năng mô tả trong mẫu. Chương dự báo tính lại điểm cuối STL trên cửa sổ quá khứ để tránh rò rỉ. Bốn điểm biên được bỏ khỏi phép so sánh vì phân rã cổ điển thiếu xu hướng tại đó.",
         """
         # hiển thị mức độ mùa vụ so với biến động giá
         seasonal_ratio = components["seasonal"].var() / visa_close.var()
@@ -223,7 +332,7 @@ def create_image_notebooks():
         # báo cáo toàn tập và vẽ ví dụ các cặp gần trùng để kiểm tra bằng mắt
         class_counts, duplicate_summary = image_processing.run_image_eda()
         """,
-        "pHash gần nhau không bảo đảm hai ảnh giống nhau về bệnh lý. Chỉ xóa file trùng tuyệt đối, không tự xóa mọi cặp gần trùng. Các cặp gần trùng được gộp nhóm để tránh xuất hiện ở cả train và test. Ảnh mức xám được biểu diễn RGB bằng ba kênh giống nhau nên histogram các kênh trùng nhau. Nhãn NIH được trích từ báo cáo và có thể sai, không dùng các mô hình này cho chẩn đoán.",
+        "So với Cardiomegaly (96 ảnh), cả năm lớp còn lại có hơn hai lần số ảnh. Bốn lớp vượt ngưỡng 3 lần của đề là No Finding, Infiltration, Atelectasis và Effusion. Nodule có 240 ảnh, gấp 2,5 lần.\n\nCác cặp pHash gần nhau được gộp nhóm để tránh xuất hiện ở cả train và test. Ảnh mức xám có ba kênh RGB giống nhau nên các histogram trùng nhau. Nhãn NIH được trích từ báo cáo và có thể có nhiễu.",
     )
     write_notebook(
         "image/02_resizing.ipynb",
@@ -273,13 +382,14 @@ def create_image_notebooks():
     write_notebook(
         "image/06_ablation_study.ipynb",
         "14. Ablation Study",
-        "Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy, F1-macro, balanced accuracy và cờ hội tụ. Balanced accuracy là trung bình recall của sáu lớp, cho mỗi lớp trọng số như nhau. Bảng theo lớp ghi cả precision, recall, F1 và số ảnh test.",
+        "**Đối chứng chính.** Giữ Logistic Regression (`C=1`, `lbfgs`) và danh sách bệnh nhân train/test cố định. Baseline dùng ảnh xám 64×64 và chia pixel cho 255. Nhánh Min-Max [0, 1] vì thế trùng baseline. Các nhánh còn lại lần lượt đổi kích thước, màu, chuẩn hóa hoặc augmentation. Balanced accuracy là trung bình recall của sáu lớp.\n\n**Đối chứng nâng cao.** Thay 4.096 pixel bằng 50 tọa độ PCA hoặc sáu mật độ cạnh Sobel, Prewitt và Canny. PCA chỉ fit trên train. HOG và đặc trưng độ sáng 16×16 được so sánh trong thí nghiệm riêng, chọn bằng ba fold validation theo nhóm bệnh nhân.",
         IMAGE_SETUP,
         """
         # dùng model công khai đã train nếu có, chỉ train lại khi retrain=True
         ablation_scores = image_processing.run_ablation(image_manifest, retrain=False)
+        advanced_scores = image_processing.compare_advanced_ablation(image_manifest, ablation_scores.loc["baseline"])
         """,
-        "Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ. Với 32×32, recall No Finding tăng từ 89,19% lên 97,63% so với baseline 64×64, còn recall Infiltration giảm từ 5,13% xuống 1,28%. Mỗi dự đoán đúng thêm của lớp Cardiomegaly tương ứng 5,88 điểm phần trăm recall vì lớp chỉ có 17 ảnh test.\n\nỞ thí nghiệm tối ưu riêng, HOG gom hướng gradient theo vùng và chuẩn hóa các histogram theo khối. Ta thử HOG, độ sáng ảnh 16×16 và kết hợp cả hai. Chọn C, biểu diễn và trọng số lớp bằng ba fold validation phân tầng theo nhóm bệnh nhân, xếp hạng Accuracy rồi F1-macro. Sau đó huấn luyện cấu hình đã chọn trên toàn bộ train và báo điểm test cùng mốc lớp đa số.",
+        "Ở cỡ 32×32, recall No Finding tăng từ 89,19% lên 97,63% so với baseline 64×64, còn recall Infiltration giảm từ 5,13% xuống 1,28%. Mỗi dự đoán đúng thêm của lớp Cardiomegaly tương ứng 5,88 điểm phần trăm recall vì lớp chỉ có 17 ảnh test.\n\nPCA giảm còn 50 đặc trưng và F1-macro giảm từ 0,1725 xuống 0,1417. Sáu mật độ cạnh cho điểm bằng mốc lớp đa số. Các phương pháp giảm chiều có thể mất tín hiệu cần thiết cho lớp hiếm. Khi giữ C cố định, phép đổi thang hoặc nén đặc trưng cũng có thể làm thay đổi hiệu ứng regularization.",
         """
         # đối chiếu từng cấu hình với baseline và chỉ xếp hạng cấu hình đã hội tụ
         if not ablation_scores.loc["baseline", "converged"]:
