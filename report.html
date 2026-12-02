@@ -397,7 +397,10 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua-thuc-nghiem-da-kiem-tra">Kết quả thực nghiệm đã kiểm tra</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua-thuc-nghiem-da-kiem-tra">Kết quả thực nghiệm đã kiểm tra</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thu-nghiem-bo-sung-tren-kaggle-gpu">Thử nghiệm bổ sung trên Kaggle GPU</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-han-thuc-nghiem">Giới hạn thực nghiệm</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tai-lieu-tham-khao">Tài liệu tham khảo</a></li>
 </ul>
@@ -521,11 +524,14 @@ ANOVA mật độ cạnh có p-value dưới 0,001 ở cả sáu cấu hình nh�
 Hiệu ứng lớn nhất cũng chỉ giải thích khoảng 1,54% phương sai mật độ cạnh.</p>
 <p>Cả 11 cấu hình Logistic Regression hội tụ sau khi quy đổi nhóm pixel thô về
 0–1 và tăng giới hạn vòng lặp. Baseline mới đạt Accuracy 67,25%, so với 60,44%
-ở lần chạy cũ. Cấu hình 32×32 có Accuracy cao nhất trong ablation, 72,87%, còn
-128×128 có F1-macro nhỉnh hơn, 0,1811 so với 0,1785. Dùng 64×64 làm cỡ chuẩn
-cân bằng mức giữ chi tiết ảnh và dung lượng. Ba cách biểu diễn màu có chênh
-lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803 trong lần
-chia này, cần thêm lần chia để kiểm tra độ ổn định.</p>
+ở lần chạy cũ. Cỡ 32×32 có Accuracy cao nhất trong ablation, 72,87%, với
+balanced accuracy 18,41%. So với baseline 64×64, recall <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Finding</span></code> tăng
+từ 89,19% lên 97,63%, còn recall <code class="docutils literal notranslate"><span class="pre">Infiltration</span></code> giảm từ 5,13% xuống 1,28%.
+Cỡ 128×128 có F1-macro 0,1811 so với 0,1785 của cỡ 32×32. Dùng 64×64 làm
+cỡ chuẩn cân bằng mức giữ chi tiết ảnh và dung lượng. Ba cách biểu diễn màu
+có chênh lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803
+và recall <code class="docutils literal notranslate"><span class="pre">Effusion</span></code> từ 7,04% lên 11,27%. Cần thêm lần chia để kiểm tra độ
+ổn định của các chênh lệch này. <a class="reference internal" href="image/06_ablation_study.html"><span class="std std-doc">Bảng và biểu đồ recall của ablation</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Mô hình trên tập test</p></th>
@@ -554,6 +560,43 @@ chia này, cần thêm lần chia để kiểm tra độ ổn định.</p>
 Một số cấu hình ablation có F1-macro cao hơn dù Accuracy thấp hơn. Kết quả cho
 thấy tối ưu Accuracy trên tập mất cân bằng có thể ưu tiên lớp đa số và chưa
 giải quyết phân loại các lớp hiếm.</p>
+<section id="thu-nghiem-bo-sung-tren-kaggle-gpu">
+<h3>Thử nghiệm bổ sung trên Kaggle GPU<a class="headerlink" href="#thu-nghiem-bo-sung-tren-kaggle-gpu" title="Link to this heading">#</a></h3>
+<p>DenseNet-121 khởi tạo từ trọng số CheXpert dùng cùng 1.423 ảnh test. Trong
+5.577 ảnh train gốc, 4.496 ảnh dùng huấn luyện và 1.081 ảnh dùng validation.
+Chia theo nhóm bệnh nhân và ảnh gần trùng. Validation so sánh bộ trích đặc
+trưng đóng băng với tinh chỉnh hai khối cuối, rồi chọn epoch 1 của mô hình
+tinh chỉnh với logit lớp <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Finding</span></code> cộng 0,6. Cấu hình này đạt Accuracy
+76,04% trên validation. <a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy">Kaggle GPU, phiên bản 1</a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mô hình trên tập test</p></th>
+<th class="head text-right"><p>Accuracy</p></th>
+<th class="head text-right"><p>F1-macro</p></th>
+<th class="head text-right"><p>Balanced accuracy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DenseNet-121 tinh chỉnh</p></td>
+<td class="text-right"><p>74,77%</p></td>
+<td class="text-right"><p>0,2059</p></td>
+<td class="text-right"><p>21,19%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Luôn đoán lớp đa số <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Finding</span></code></p></td>
+<td class="text-right"><p>74,14%</p></td>
+<td class="text-right"><p>0,1419</p></td>
+<td class="text-right"><p>16,67%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DenseNet đúng 1.064 ảnh, hơn mốc đa số 9 ảnh và chưa đạt mục tiêu thử nghiệm
+80%. Recall của <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Finding</span></code> là 98,96% (1.044/1.055) và của <code class="docutils literal notranslate"><span class="pre">Effusion</span></code> là
+28,17% (20/71). Recall bằng 0 ở bốn lớp còn lại. Chênh lệch giữa Accuracy
+và balanced accuracy cho thấy kết quả phụ thuộc nhiều vào lớp đa số.
+Các đối chứng Logistic Regression ở chương ablation dùng cùng mô hình để
+đo tác động của từng phép tiền xử lý.</p>
+</section>
 </section>
 <section id="gioi-han-thuc-nghiem">
 <h2>Giới hạn thực nghiệm<a class="headerlink" href="#gioi-han-thuc-nghiem" title="Link to this heading">#</a></h2>
@@ -569,6 +612,9 @@ và PCA chuyên sâu thực hiện trên toàn tập đã scope.</p></li>
 <li><p>Thứ hạng ablation trên một tập test mang tính mô tả. Thí nghiệm tối ưu chọn
 cấu hình trên ba fold của tập train. Tập test cố định cũng đã dùng để báo cáo
 phiên bản trước, nên các điểm hiện tại chưa phải xác nhận trên tập ngoài.</p></li>
+<li><p>Thử nghiệm DenseNet chọn theo Accuracy trước F1-macro. Cách chọn này phù
+hợp với mục tiêu 80% Accuracy nhưng có thể chọn mô hình nhận diện ít lớp hơn
+khi tập validation lệch lớp.</p></li>
 <li><p>Granger phản ánh thông tin dự báo có điều kiện trong mô hình đã chọn, không
 chứng minh nhân quả ngoài thực tế.</p></li>
 </ul>
@@ -649,7 +695,10 @@ Thorax Diseases</em>, CVPR.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua-thuc-nghiem-da-kiem-tra">Kết quả thực nghiệm đã kiểm tra</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua-thuc-nghiem-da-kiem-tra">Kết quả thực nghiệm đã kiểm tra</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thu-nghiem-bo-sung-tren-kaggle-gpu">Thử nghiệm bổ sung trên Kaggle GPU</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-han-thuc-nghiem">Giới hạn thực nghiệm</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tai-lieu-tham-khao">Tài liệu tham khảo</a></li>
 </ul>

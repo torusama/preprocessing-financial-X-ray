@@ -414,7 +414,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="ablation-study">
 <h1>14. Ablation Study<a class="headerlink" href="#ablation-study" title="Link to this heading">#</a></h1>
-<p>Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy và F1-macro cùng cờ hội tụ.</p>
+<p>Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy, F1-macro, balanced accuracy và cờ hội tụ. Balanced accuracy là trung bình recall của sáu lớp, cho mỗi lớp trọng số như nhau. Bảng theo lớp ghi cả precision, recall, F1 và số ảnh test.</p>
 <section id="chuan-bi">
 <h2>Chuẩn bị<a class="headerlink" href="#chuan-bi" title="Link to this heading">#</a></h2>
 <p>Mỗi chương tự nạp dữ liệu và không dùng biến của chương khác. Code hỗ trợ nằm trong <code class="docutils literal notranslate"><span class="pre">src/</span></code>, có chú thích tiếng Việt. Seed bằng 42. Thông báo và tên cột kết quả dùng tiếng Anh.</p>
@@ -477,73 +477,142 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: baseline
-{'experiment': 'baseline', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': 0.1725428328358217, 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
+{'experiment': 'baseline', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': np.float64(0.1725428328358217), 'balanced_accuracy': np.float64(0.17618766255416154), 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: resize_32
-{'experiment': 'resize_32', 'size': 32, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.7287420941672523, 'f1_macro': 0.1785096000333696, 'converged': True, 'iterations': 250, 'train_count': 5577, 'test_count': 1423}
+{'experiment': 'resize_32', 'size': 32, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.7287420941672523, 'f1_macro': np.float64(0.1785096000333696), 'balanced_accuracy': np.float64(0.18411560575296193), 'converged': True, 'iterations': 250, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: resize_128
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: resize_128
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'resize_128', 'size': 128, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6542515811665496, 'f1_macro': 0.1810520903786794, 'converged': True, 'iterations': 531, 'train_count': 5577, 'test_count': 1423}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'resize_128', 'size': 128, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6542515811665496, 'f1_macro': np.float64(0.1810520903786794), 'balanced_accuracy': np.float64(0.18151583421497777), 'converged': True, 'iterations': 531, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: color_rgb
+{'experiment': 'color_rgb', 'size': 64, 'color_space': 'rgb', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6591707659873507, 'f1_macro': np.float64(0.1727985666815454), 'balanced_accuracy': np.float64(0.17537552273260984), 'converged': True, 'iterations': 517, 'train_count': 5577, 'test_count': 1423}
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_rgb', 'size': 64, 'color_space': 'rgb', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6591707659873507, 'f1_macro': 0.1727985666815454, 'converged': True, 'iterations': 517, 'train_count': 5577, 'test_count': 1423}
-Loaded trained model: color_hsv
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: color_hsv
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_hsv', 'size': 64, 'color_space': 'hsv', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6767392832044975, 'f1_macro': 0.17236847266967747, 'converged': True, 'iterations': 515, 'train_count': 5577, 'test_count': 1423}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_hsv', 'size': 64, 'color_space': 'hsv', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6767392832044975, 'f1_macro': np.float64(0.17236847266967747), 'balanced_accuracy': np.float64(0.17622513166746004), 'converged': True, 'iterations': 515, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: color_lab
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_lab', 'size': 64, 'color_space': 'lab', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6858749121574139, 'f1_macro': 0.17163031351318972, 'converged': True, 'iterations': 676, 'train_count': 5577, 'test_count': 1423}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'color_lab', 'size': 64, 'color_space': 'lab', 'normalization': 'none', 'augmentation': False, 'accuracy': 0.6858749121574139, 'f1_macro': np.float64(0.17163031351318972), 'balanced_accuracy': np.float64(0.17730040486561063), 'converged': True, 'iterations': 676, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: norm_minmax_01
-{'experiment': 'norm_minmax_01', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_01', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': 0.1725428328358217, 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
+{'experiment': 'norm_minmax_01', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_01', 'augmentation': False, 'accuracy': 0.6725228390723823, 'f1_macro': np.float64(0.1725428328358217), 'balanced_accuracy': np.float64(0.17618766255416154), 'converged': True, 'iterations': 491, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: norm_minmax_11
-{'experiment': 'norm_minmax_11', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_11', 'augmentation': False, 'accuracy': 0.6261419536191145, 'f1_macro': 0.18138038191598563, 'converged': True, 'iterations': 375, 'train_count': 5577, 'test_count': 1423}
+{'experiment': 'norm_minmax_11', 'size': 64, 'color_space': 'grayscale', 'normalization': 'minmax_11', 'augmentation': False, 'accuracy': 0.6261419536191145, 'f1_macro': np.float64(0.18138038191598563), 'balanced_accuracy': np.float64(0.18103279998724373), 'converged': True, 'iterations': 375, 'train_count': 5577, 'test_count': 1423}
+Loaded trained model: norm_global_zscore
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded trained model: norm_global_zscore
-{'experiment': 'norm_global_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'global_zscore', 'augmentation': False, 'accuracy': 0.5959241040056219, 'f1_macro': 0.1803841055181942, 'converged': True, 'iterations': 536, 'train_count': 5577, 'test_count': 1423}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'norm_global_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'global_zscore', 'augmentation': False, 'accuracy': 0.5959241040056219, 'f1_macro': np.float64(0.1803841055181942), 'balanced_accuracy': np.float64(0.17947462713042592), 'converged': True, 'iterations': 536, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: norm_channel_zscore
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'experiment': 'norm_channel_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'channel_zscore', 'augmentation': False, 'accuracy': 0.5952213633169361, 'f1_macro': 0.18158541240680717, 'converged': True, 'iterations': 579, 'train_count': 5577, 'test_count': 1423}
+{'experiment': 'norm_channel_zscore', 'size': 64, 'color_space': 'grayscale', 'normalization': 'channel_zscore', 'augmentation': False, 'accuracy': 0.5952213633169361, 'f1_macro': np.float64(0.18158541240680717), 'balanced_accuracy': np.float64(0.18022704743260928), 'converged': True, 'iterations': 579, 'train_count': 5577, 'test_count': 1423}
 Loaded trained model: augmentation
-{'experiment': 'augmentation', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': True, 'accuracy': 0.685172171468728, 'f1_macro': 0.18027835105818193, 'converged': True, 'iterations': 550, 'train_count': 11154, 'test_count': 1423}
-                     size color_space   normalization  augmentation  accuracy  f1_macro  converged  iterations  train_count  test_count
-experiment                                                                                                                             
-baseline               64   grayscale            none         False  0.672523  0.172543       True         491         5577        1423
-resize_32              32   grayscale            none         False  0.728742  0.178510       True         250         5577        1423
-resize_128            128   grayscale            none         False  0.654252  0.181052       True         531         5577        1423
-color_rgb              64         rgb            none         False  0.659171  0.172799       True         517         5577        1423
-color_hsv              64         hsv            none         False  0.676739  0.172368       True         515         5577        1423
-color_lab              64         lab            none         False  0.685875  0.171630       True         676         5577        1423
-norm_minmax_01         64   grayscale       minmax_01         False  0.672523  0.172543       True         491         5577        1423
-norm_minmax_11         64   grayscale       minmax_11         False  0.626142  0.181380       True         375         5577        1423
-norm_global_zscore     64   grayscale   global_zscore         False  0.595924  0.180384       True         536         5577        1423
-norm_channel_zscore    64   grayscale  channel_zscore         False  0.595221  0.181585       True         579         5577        1423
-augmentation           64   grayscale            none          True  0.685172  0.180278       True         550        11154        1423
+{'experiment': 'augmentation', 'size': 64, 'color_space': 'grayscale', 'normalization': 'none', 'augmentation': True, 'accuracy': 0.685172171468728, 'f1_macro': np.float64(0.18027835105818193), 'balanced_accuracy': np.float64(0.18243170508235243), 'converged': True, 'iterations': 550, 'train_count': 11154, 'test_count': 1423}
 </pre></div>
 </div>
-<img alt="../_images/cefc7ee024019d9815c64ad87fdc2effe0c93ee440ecbaf15cadc831b02d9208.png" src="../_images/cefc7ee024019d9815c64ad87fdc2effe0c93ee440ecbaf15cadc831b02d9208.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                     size color_space   normalization  augmentation  accuracy  f1_macro  balanced_accuracy  converged  iterations  train_count  test_count
+experiment                                                                                                                                                
+baseline               64   grayscale            none         False  0.672523  0.172543           0.176188       True         491         5577        1423
+resize_32              32   grayscale            none         False  0.728742  0.178510           0.184116       True         250         5577        1423
+resize_128            128   grayscale            none         False  0.654252  0.181052           0.181516       True         531         5577        1423
+color_rgb              64         rgb            none         False  0.659171  0.172799           0.175376       True         517         5577        1423
+color_hsv              64         hsv            none         False  0.676739  0.172368           0.176225       True         515         5577        1423
+color_lab              64         lab            none         False  0.685875  0.171630           0.177300       True         676         5577        1423
+norm_minmax_01         64   grayscale       minmax_01         False  0.672523  0.172543           0.176188       True         491         5577        1423
+norm_minmax_11         64   grayscale       minmax_11         False  0.626142  0.181380           0.181033       True         375         5577        1423
+norm_global_zscore     64   grayscale   global_zscore         False  0.595924  0.180384           0.179475       True         536         5577        1423
+norm_channel_zscore    64   grayscale  channel_zscore         False  0.595221  0.181585           0.180227       True         579         5577        1423
+augmentation           64   grayscale            none          True  0.685172  0.180278           0.182432       True         550        11154        1423
+</pre></div>
+</div>
+<img alt="../_images/7226697306752b0ed592ff2fb427e5277a6221c973a1656e3f0284098d1775e3.png" src="../_images/7226697306752b0ed592ff2fb427e5277a6221c973a1656e3f0284098d1775e3.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                                  precision    recall        f1  support
+experiment          label                                               
+baseline            Atelectasis    0.085714  0.043478  0.057692       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.138889  0.070423  0.093458       71
+                    Infiltration   0.114286  0.051282  0.070796      156
+                    No Finding     0.747419  0.891943  0.813310     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+resize_32           Atelectasis    0.111111  0.014493  0.025641       69
+                    Cardiomegaly   0.500000  0.058824  0.105263       17
+                    Effusion       0.250000  0.042254  0.072289       71
+                    Infiltration   0.125000  0.012821  0.023256      156
+                    No Finding     0.744220  0.976303  0.844608     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+resize_128          Atelectasis    0.102041  0.072464  0.084746       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.153846  0.084507  0.109091       71
+                    Infiltration   0.126437  0.070513  0.090535      156
+                    No Finding     0.750000  0.861611  0.801941     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+color_rgb           Atelectasis    0.073171  0.043478  0.054545       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.153846  0.084507  0.109091       71
+                    Infiltration   0.101266  0.051282  0.068085      156
+                    No Finding     0.746959  0.872986  0.805070     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+color_hsv           Atelectasis    0.096774  0.043478  0.060000       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.151515  0.070423  0.096154       71
+                    Infiltration   0.101449  0.044872  0.062222      156
+                    No Finding     0.747045  0.898578  0.815835     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+color_lab           Atelectasis    0.076923  0.028986  0.042105       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.153846  0.084507  0.109091       71
+                    Infiltration   0.113208  0.038462  0.057416      156
+                    No Finding     0.746894  0.911848  0.821169     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+norm_minmax_01      Atelectasis    0.085714  0.043478  0.057692       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.138889  0.070423  0.093458       71
+                    Infiltration   0.114286  0.051282  0.070796      156
+                    No Finding     0.747419  0.891943  0.813310     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+norm_minmax_11      Atelectasis    0.052632  0.043478  0.047619       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.166667  0.126761  0.144000       71
+                    Infiltration   0.109091  0.076923  0.090226      156
+                    No Finding     0.749784  0.820853  0.783710     1055
+                    Nodule         0.030303  0.018182  0.022727       55
+norm_global_zscore  Atelectasis    0.046875  0.043478  0.045113       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.137931  0.112676  0.124031       71
+                    Infiltration   0.110390  0.108974  0.109677      156
+                    No Finding     0.747032  0.775355  0.760930     1055
+                    Nodule         0.051282  0.036364  0.042553       55
+norm_channel_zscore Atelectasis    0.046154  0.043478  0.044776       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.142857  0.112676  0.125984       71
+                    Infiltration   0.113924  0.115385  0.114650      156
+                    No Finding     0.750000  0.773460  0.761549     1055
+                    Nodule         0.051282  0.036364  0.042553       55
+augmentation        Atelectasis    0.083333  0.028986  0.043011       69
+                    Cardiomegaly   0.000000  0.000000  0.000000       17
+                    Effusion       0.250000  0.112676  0.155340       71
+                    Infiltration   0.114754  0.044872  0.064516      156
+                    No Finding     0.745525  0.908057  0.818803     1055
+                    Nodule         0.000000  0.000000  0.000000       55
+</pre></div>
+</div>
+<img alt="../_images/b3a8e84d4cb67088e84a35e56fccccc7cd3d7ccef9f86d11718f5f5b4ac91e88.png" src="../_images/b3a8e84d4cb67088e84a35e56fccccc7cd3d7ccef9f86d11718f5f5b4ac91e88.png" />
 </div>
 </div>
 </section>
 <section id="phan-tich-va-gioi-han">
 <h2>Phân tích và giới hạn<a class="headerlink" href="#phan-tich-va-gioi-han" title="Link to this heading">#</a></h2>
-<p>Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ.</p>
+<p>Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ. Với 32×32, recall No Finding tăng từ 89,19% lên 97,63% so với baseline 64×64, còn recall Infiltration giảm từ 5,13% xuống 1,28%. Mỗi dự đoán đúng thêm của lớp Cardiomegaly tương ứng 5,88 điểm phần trăm recall vì lớp chỉ có 17 ảnh test.</p>
 <p>Ở thí nghiệm tối ưu riêng, HOG gom hướng gradient theo vùng và chuẩn hóa các histogram theo khối. Ta thử HOG, độ sáng ảnh 16×16 và kết hợp cả hai. Chọn C, biểu diễn và trọng số lớp bằng ba fold validation phân tầng theo nhóm bệnh nhân, xếp hạng Accuracy rồi F1-macro. Sau đó huấn luyện cấu hình đã chọn trên toàn bộ train và báo điểm test cùng mốc lớp đa số.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># đối chiếu từng cấu hình với baseline và chỉ xếp hạng cấu hình đã hội tụ</span>
-<span class="n">baseline_f1</span> <span class="o">=</span> <span class="n">ablation_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"f1_macro"</span><span class="p">]</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">ablation_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"converged"</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"The baseline did not converge. Deltas are descriptive and do not establish preprocessing benefits."</span><span class="p">)</span>
-<span class="n">f1_changes</span> <span class="o">=</span> <span class="n">ablation_scores</span><span class="p">[</span><span class="s2">"f1_macro"</span><span class="p">]</span> <span class="o">-</span> <span class="n">baseline_f1</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"F1-macro change relative to baseline:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">f1_changes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="n">metric_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="s2">"f1_macro"</span><span class="p">,</span> <span class="s2">"balanced_accuracy"</span><span class="p">]</span>
+<span class="n">metric_changes</span> <span class="o">=</span> <span class="n">ablation_scores</span><span class="p">[</span><span class="n">metric_columns</span><span class="p">]</span> <span class="o">-</span> <span class="n">ablation_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="n">metric_columns</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Metric changes relative to baseline:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">metric_changes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Non-converged configurations:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ablation_scores</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">~</span><span class="n">ablation_scores</span><span class="p">[</span><span class="s2">"converged"</span><span class="p">]]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 
@@ -554,19 +623,20 @@ augmentation           64   grayscale            none          True  0.685172  0
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F1-macro change relative to baseline:
-experiment
-baseline               0.000000
-resize_32              0.005967
-resize_128             0.008509
-color_rgb              0.000256
-color_hsv             -0.000174
-color_lab             -0.000913
-norm_minmax_01         0.000000
-norm_minmax_11         0.008838
-norm_global_zscore     0.007841
-norm_channel_zscore    0.009043
-augmentation           0.007736
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Metric changes relative to baseline:
+                     accuracy  f1_macro balanced_accuracy
+experiment                                               
+baseline                  0.0       0.0               0.0
+resize_32            0.056219  0.005967          0.007928
+resize_128          -0.018271  0.008509          0.005328
+color_rgb           -0.013352  0.000256         -0.000812
+color_hsv            0.004216 -0.000174          0.000037
+color_lab            0.013352 -0.000913          0.001113
+norm_minmax_01            0.0       0.0               0.0
+norm_minmax_11      -0.046381  0.008838          0.004845
+norm_global_zscore  -0.076599  0.007841          0.003287
+norm_channel_zscore -0.077301  0.009043          0.004039
+augmentation         0.012649  0.007736          0.006244
 Non-converged configurations:
 []
          features     C class_weight  accuracy  f1_macro  converged
@@ -589,9 +659,7 @@ Non-converged configurations:
 16      intensity  0.30     balanced  0.244576  0.169045       True
 17      intensity  0.03     balanced  0.196342  0.150926       True
 Selected using training-patient validation: {'features': 'intensity', 'C': 0.03, 'class_weight': 'none', 'accuracy': 0.7441276672045902, 'f1_macro': 0.14406074813813688, 'converged': True}
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              precision    recall  f1-score      support
+              precision    recall  f1-score      support
 Atelectasis    0.000000  0.000000  0.000000    69.000000
 Cardiomegaly   0.000000  0.000000  0.000000    17.000000
 Effusion       0.000000  0.000000  0.000000    71.000000
@@ -601,7 +669,9 @@ Nodule         0.000000  0.000000  0.000000    55.000000
 accuracy       0.742094  0.742094  0.742094     0.742094
 macro avg      0.290319  0.167735  0.144096  1423.000000
 weighted avg   0.659675  0.742094  0.632941  1423.000000
-                    accuracy  f1_macro  balanced_accuracy
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                    accuracy  f1_macro  balanced_accuracy
 model                                                    
 validated_logistic  0.742094  0.144096           0.167735
 majority            0.741391  0.141916           0.166667
