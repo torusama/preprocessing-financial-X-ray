@@ -73,11 +73,14 @@ Hiệu ứng lớn nhất cũng chỉ giải thích khoảng 1,54% phương sai 
 
 Cả 11 cấu hình Logistic Regression hội tụ sau khi quy đổi nhóm pixel thô về
 0–1 và tăng giới hạn vòng lặp. Baseline mới đạt Accuracy 67,25%, so với 60,44%
-ở lần chạy cũ. Cấu hình 32×32 có Accuracy cao nhất trong ablation, 72,87%, còn
-128×128 có F1-macro nhỉnh hơn, 0,1811 so với 0,1785. Dùng 64×64 làm cỡ chuẩn
-cân bằng mức giữ chi tiết ảnh và dung lượng. Ba cách biểu diễn màu có chênh
-lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803 trong lần
-chia này, cần thêm lần chia để kiểm tra độ ổn định.
+ở lần chạy cũ. Cỡ 32×32 có Accuracy cao nhất trong ablation, 72,87%, với
+balanced accuracy 18,41%. So với baseline 64×64, recall `No Finding` tăng
+từ 89,19% lên 97,63%, còn recall `Infiltration` giảm từ 5,13% xuống 1,28%.
+Cỡ 128×128 có F1-macro 0,1811 so với 0,1785 của cỡ 32×32. Dùng 64×64 làm
+cỡ chuẩn cân bằng mức giữ chi tiết ảnh và dung lượng. Ba cách biểu diễn màu
+có chênh lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803
+và recall `Effusion` từ 7,04% lên 11,27%. Cần thêm lần chia để kiểm tra độ
+ổn định của các chênh lệch này. [Bảng và biểu đồ recall của ablation](image/06_ablation_study.ipynb).
 
 | Mô hình trên tập test | Accuracy | F1-macro | Balanced accuracy |
 | --- | ---: | ---: | ---: |
@@ -90,6 +93,27 @@ Validation chọn ảnh cường độ 16×16, C=0,03 và trọng số lớp m�
 Một số cấu hình ablation có F1-macro cao hơn dù Accuracy thấp hơn. Kết quả cho
 thấy tối ưu Accuracy trên tập mất cân bằng có thể ưu tiên lớp đa số và chưa
 giải quyết phân loại các lớp hiếm.
+
+### Thử nghiệm bổ sung trên Kaggle GPU
+
+DenseNet-121 khởi tạo từ trọng số CheXpert dùng cùng 1.423 ảnh test. Trong
+5.577 ảnh train gốc, 4.496 ảnh dùng huấn luyện và 1.081 ảnh dùng validation.
+Chia theo nhóm bệnh nhân và ảnh gần trùng. Validation so sánh bộ trích đặc
+trưng đóng băng với tinh chỉnh hai khối cuối, rồi chọn epoch 1 của mô hình
+tinh chỉnh với logit lớp `No Finding` cộng 0,6. Cấu hình này đạt Accuracy
+76,04% trên validation. [Kaggle GPU, phiên bản 1](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy).
+
+| Mô hình trên tập test | Accuracy | F1-macro | Balanced accuracy |
+| --- | ---: | ---: | ---: |
+| DenseNet-121 tinh chỉnh | 74,77% | 0,2059 | 21,19% |
+| Luôn đoán lớp đa số `No Finding` | 74,14% | 0,1419 | 16,67% |
+
+DenseNet đúng 1.064 ảnh, hơn mốc đa số 9 ảnh và chưa đạt mục tiêu thử nghiệm
+80%. Recall của `No Finding` là 98,96% (1.044/1.055) và của `Effusion` là
+28,17% (20/71). Recall bằng 0 ở bốn lớp còn lại. Chênh lệch giữa Accuracy
+và balanced accuracy cho thấy kết quả phụ thuộc nhiều vào lớp đa số.
+Các đối chứng Logistic Regression ở chương ablation dùng cùng mô hình để
+đo tác động của từng phép tiền xử lý.
 
 ## Giới hạn thực nghiệm
 
@@ -104,6 +128,9 @@ giải quyết phân loại các lớp hiếm.
 - Thứ hạng ablation trên một tập test mang tính mô tả. Thí nghiệm tối ưu chọn
   cấu hình trên ba fold của tập train. Tập test cố định cũng đã dùng để báo cáo
   phiên bản trước, nên các điểm hiện tại chưa phải xác nhận trên tập ngoài.
+- Thử nghiệm DenseNet chọn theo Accuracy trước F1-macro. Cách chọn này phù
+  hợp với mục tiêu 80% Accuracy nhưng có thể chọn mô hình nhận diện ít lớp hơn
+  khi tập validation lệch lớp.
 - Granger phản ánh thông tin dự báo có điều kiện trong mô hình đã chọn, không
   chứng minh nhân quả ngoài thực tế.
 

@@ -273,21 +273,21 @@ def create_image_notebooks():
     write_notebook(
         "image/06_ablation_study.ipynb",
         "14. Ablation Study",
-        "Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy và F1-macro cùng cờ hội tụ.",
+        "Dùng Logistic Regression C=1, solver lbfgs, max_iter=3000, tol=0,001 và cùng manifest theo bệnh nhân. Baseline dùng grayscale 64×64, đưa giá trị 8-bit về đơn vị 0–1 trước khi tối ưu và không augmentation. Min-Max [0, 1] có cùng phép biến đổi số với baseline nên hai dòng là kiểm tra nhất quán. Các nhánh còn lại thay lần lượt resize, màu, chuẩn hóa hoặc augmentation. Báo Accuracy, F1-macro, balanced accuracy và cờ hội tụ. Balanced accuracy là trung bình recall của sáu lớp, cho mỗi lớp trọng số như nhau. Bảng theo lớp ghi cả precision, recall, F1 và số ảnh test.",
         IMAGE_SETUP,
         """
         # dùng model công khai đã train nếu có, chỉ train lại khi retrain=True
         ablation_scores = image_processing.run_ablation(image_manifest, retrain=False)
         """,
-        "Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ.\n\nỞ thí nghiệm tối ưu riêng, HOG gom hướng gradient theo vùng và chuẩn hóa các histogram theo khối. Ta thử HOG, độ sáng ảnh 16×16 và kết hợp cả hai. Chọn C, biểu diễn và trọng số lớp bằng ba fold validation phân tầng theo nhóm bệnh nhân, xếp hạng Accuracy rồi F1-macro. Sau đó huấn luyện cấu hình đã chọn trên toàn bộ train và báo điểm test cùng mốc lớp đa số.",
+        "Giữ C cố định khi đổi thang cũng làm thay đổi tác động tương đối của regularization. Bảng đối chứng mô tả tác động của cả cấu hình và chỉ diễn giải mô hình đã hội tụ. Với 32×32, recall No Finding tăng từ 89,19% lên 97,63% so với baseline 64×64, còn recall Infiltration giảm từ 5,13% xuống 1,28%. Mỗi dự đoán đúng thêm của lớp Cardiomegaly tương ứng 5,88 điểm phần trăm recall vì lớp chỉ có 17 ảnh test.\n\nỞ thí nghiệm tối ưu riêng, HOG gom hướng gradient theo vùng và chuẩn hóa các histogram theo khối. Ta thử HOG, độ sáng ảnh 16×16 và kết hợp cả hai. Chọn C, biểu diễn và trọng số lớp bằng ba fold validation phân tầng theo nhóm bệnh nhân, xếp hạng Accuracy rồi F1-macro. Sau đó huấn luyện cấu hình đã chọn trên toàn bộ train và báo điểm test cùng mốc lớp đa số.",
         """
         # đối chiếu từng cấu hình với baseline và chỉ xếp hạng cấu hình đã hội tụ
-        baseline_f1 = ablation_scores.loc["baseline", "f1_macro"]
         if not ablation_scores.loc["baseline", "converged"]:
             print("The baseline did not converge. Deltas are descriptive and do not establish preprocessing benefits.")
-        f1_changes = ablation_scores["f1_macro"] - baseline_f1
-        print("F1-macro change relative to baseline:")
-        print(f1_changes.to_string())
+        metric_columns = ["accuracy", "f1_macro", "balanced_accuracy"]
+        metric_changes = ablation_scores[metric_columns] - ablation_scores.loc["baseline", metric_columns]
+        print("Metric changes relative to baseline:")
+        print(metric_changes.to_string())
         print("Non-converged configurations:")
         print(ablation_scores.index[~ablation_scores["converged"]].tolist())
 

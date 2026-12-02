@@ -9,7 +9,7 @@ Môn Khai thác dữ liệu, Trường Đại học Khoa học Tự nhiên, ĐHQ
 Thiết kế thực nghiệm chi tiết ban đầu được giữ ở
 [docs/experiment_design.md](docs/experiment_design.md).
 
-Địa chỉ bản nộp sau khi triển khai nằm ở [GitHub Pages](https://torusama.github.io/preprocessing-financial-X-ray/).
+Cuốn book công khai trên [GitHub Pages](https://torusama.github.io/preprocessing-financial-X-ray/).
 
 ## Dữ liệu và phạm vi
 
@@ -99,12 +99,12 @@ Nếu dataset mã nguồn đã tồn tại, dùng `python scripts/submit_trainin
 `fetch_training.py` mặc định tải phiên bản train đã ghi trong `artifacts.json`.
 Với job mới, truyền `--kernel vtan2405/preprocessing-financial-xray-training/N`
 và cập nhật phiên bản đã kiểm thử trong registry trước khi nộp.
-Job chạy CPU vì Random Forest và Logistic Regression của scikit-learn không dùng
-GPU. Không đổi sang Deep Learning chỉ để dùng GPU, nhằm giữ đúng phạm vi đề.
+Job chính chạy Random Forest và Logistic Regression của scikit-learn trên CPU
+để thực hiện các đối chứng theo đề.
 `--retrain` trong `src.run` là lựa chọn chạy train trực tiếp ở môi trường đủ RAM,
 không phải lệnh mặc định để máy thầy chạy lại bài.
 
-Đây là model train cho scope đồ án, không dùng pretrained của bài toán khác.
+Các mô hình trong gói mặc định được train trên dữ liệu đồ án.
 
 - Chuỗi thời gian: EDA, 5 cấu hình nội suy, ADF/KPSS/PP, 3 cách phân rã, đặc trưng
   lịch và rolling, 3 cách phát hiện dị thường, dự báo và 12 hướng Granger với FDR.
@@ -118,6 +118,32 @@ không phải lệnh mặc định để máy thầy chạy lại bài.
 Bảng lưu ở `results/metrics/`, hình ở `results/figures/`. Mỗi kết quả số đều được
 in và giữ trong biến Python. File môi trường và cấu hình nằm trong `results/`.
 Log cục bộ nằm trong `logs/`, riêng log tải từ Kaggle nằm trong `logs/kaggle/`.
+
+### Thử nghiệm GPU với mục tiêu Accuracy 80%
+
+Thử nghiệm riêng dùng DenseNet-121 với trọng số
+[CheXpert](https://huggingface.co/itsomk/chexpert-densenet121), khóa theo phiên bản
+checkpoint. Tập test NIH giữ nguyên 1.423 ảnh thuộc sáu lớp. Validation được
+chia bên trong train theo nhóm bệnh nhân và ảnh gần trùng. So sánh đầu phân
+loại tuyến tính trên đặc trưng DenseNet với DenseNet tinh chỉnh. Chọn model,
+epoch và ngưỡng trên validation trước khi tính Accuracy, F1-macro, balanced
+accuracy và recall từng lớp trên test. Ablation trong book dùng Logistic
+Regression như yêu cầu của đề.
+
+Job GPU phiên bản 1 hoàn tất với Accuracy **74,77%**, F1-macro **0,2059** và
+balanced accuracy **21,19%** trên 1.423 ảnh test. Accuracy còn dưới mục tiêu
+80%. [Kaggle GPU](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy).
+
+```powershell
+kaggle kernels status vtan2405/preprocessing-financial-xray-accuracy/1
+python scripts/fetch_accuracy.py --version 1
+```
+
+Lệnh tải đối chiếu kết quả theo lớp và SHA-256 của checkpoint. Gói thử nghiệm
+nằm trong `artifacts/accuracy/version_1/`, cùng `verified_summary.json`. Các bảng
+đã đối chiếu nằm trong `results/metrics/image_gpu_test.csv` và
+`results/metrics/image_gpu_by_class.csv`. Khi cần huấn luyện lại trên tài khoản
+Kaggle có GPU, dùng `kaggle kernels push -p kaggle/accuracy --accelerator NvidiaTeslaT4 -t 7200`.
 
 ## Notebook và build book
 
@@ -156,6 +182,7 @@ src/run.py                  lệnh chạy thực nghiệm
 scripts/prepare_kaggle.py   chọn mẫu ảnh gốc trên Kaggle
 scripts/publish_models.py   đóng gói và công khai model
 kaggle/train/              job train trên Kaggle bằng CLI
+kaggle/accuracy/           thử nghiệm DenseNet-121 trên Kaggle GPU
 results/                   bảng số liệu, hình, cấu hình thật
 models/                    model tải về hoặc tự train, không commit
 data/                      dữ liệu và cache, không commit

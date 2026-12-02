@@ -1,0 +1,13 @@
+{
+  "id": "vtan2405/preprocessing-financial-xray-accuracy",
+  "title": "Preprocessing Financial Xray Accuracy",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["vtan2405/preprocessing-financial-xray-models"],
+  "competition_sources": [],
+  "kernel_sources": ["vtan2405/preprocessing-financial-xray-data/2"]
+}

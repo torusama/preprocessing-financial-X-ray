@@ -25,6 +25,12 @@
     "accelerator": "cpu",
     "seed": 42
   },
+  "accuracy": {
+    "kernel": "vtan2405/preprocessing-financial-xray-accuracy/1",
+    "url": "https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy",
+    "split_bundle_sha256": "8c50f1eabe8fe43a0ba7dbea85669d6daa648cf9f7fe68673930b5e8d4afe311",
+    "model_sha256": "f1a8c244e5d18bda1ff9a763b75b5476c012798cf02a01b70e82f3ba5ac9d344"
+  },
   "models": {
     "dataset": "vtan2405/preprocessing-financial-xray-models",
     "url": "https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models",

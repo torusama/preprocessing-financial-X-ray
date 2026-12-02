@@ -10,7 +10,7 @@ from sklearn.decomposition import PCA
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.manifold import TSNE
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, precision_recall_fscore_support
 from sklearn.model_selection import GroupShuffleSplit
 
 from src.common import ROOT, SEED, save_table, save_figure, save_model, load_model, file_sha256
@@ -598,21 +598,35 @@ def fit_image_model(manifest, size, color_space, normalization, augmentation, na
         batch /= input_scale
         predictions.append(model.predict(batch.reshape(len(batch), -1)))
     prediction = np.concatenate(predictions)
+    test_labels = manifest.loc[~train_mask, "label"]
+    labels = np.unique(train_labels)
+    precision, recall, f1, support = precision_recall_fscore_support(
+        test_labels, prediction, labels=labels, zero_division=0
+    )
+    by_class = pd.DataFrame({
+        "experiment": name,
+        "label": labels,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "support": support,
+    })
     result = {
         "experiment": name,
         "size": size,
         "color_space": color_space,
         "normalization": normalization,
         "augmentation": augmentation,
-        "accuracy": accuracy_score(manifest.loc[~train_mask, "label"], prediction),
-        "f1_macro": f1_score(manifest.loc[~train_mask, "label"], prediction, average="macro"),
+        "accuracy": accuracy_score(test_labels, prediction),
+        "f1_macro": f1.mean(),
+        "balanced_accuracy": balanced_accuracy_score(test_labels, prediction),
         "converged": converged,
         "iterations": int(model.n_iter_.max()),
         "train_count": int(train_mask.sum()) * (2 if augmentation else 1),
         "test_count": len(prediction),
     }
     print(result)
-    return result
+    return result, by_class
 
 
 # thay đổi từng nhóm kỹ thuật và dùng chung danh sách bệnh nhân train và test
@@ -631,16 +645,25 @@ def run_ablation(manifest, retrain=False):
         (64, "grayscale", "none", True, "augmentation"),
     ]
     rows = []
+    class_tables = []
     for size, color_space, normalization, augmentation, name in configurations:
-        rows.append(
-            fit_image_model(manifest, size, color_space, normalization, augmentation, name, retrain)
+        scores, by_class = fit_image_model(
+            manifest, size, color_space, normalization, augmentation, name, retrain
         )
-        pd.DataFrame(rows).to_csv(ROOT / "results/metrics/image_ablation.csv", index=False)
+        rows.append(scores)
+        class_tables.append(by_class)
     table = save_table(pd.DataFrame(rows).set_index("experiment"), "image_ablation")
-    table[["accuracy", "f1_macro"]].plot.bar(
-        figsize=(13, 5), title="Preprocessing ablation: check convergence flags before comparing"
+    table[["accuracy", "f1_macro", "balanced_accuracy"]].plot.bar(
+        figsize=(13, 5), title="Preprocessing ablation on the fixed test split"
     )
     save_figure("image_ablation")
+    class_scores = pd.concat(class_tables, ignore_index=True).set_index(["experiment", "label"])
+    save_table(class_scores, "image_ablation_by_class")
+    recall = class_scores["recall"].unstack("label").reindex(table.index)
+    plt.figure(figsize=(11, 6))
+    sns.heatmap(recall, annot=True, fmt=".1%", vmin=0, vmax=1, cmap="Blues")
+    plt.title("Test recall by class and preprocessing configuration")
+    save_figure("image_ablation_recall")
     return table
 
 
