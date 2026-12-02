@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>7. Ma trận đặc trưng và dự báo &#8212; Tiền xử lý dữ liệu tài chính và ảnh X-quang</title>
+    <title>Ma trận đặc trưng và dự báo &#8212; Tiền xử lý dữ liệu tài chính và ảnh X-quang</title>
   
   
   
@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=44cdc9c7" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,8 +67,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="8. Kiểm định Granger" href="08_granger_causality.html" />
-    <link rel="prev" title="6. Phát hiện dị thường" href="06_anomaly_detection.html" />
+    <link rel="next" title="Kiểm định Granger" href="08_granger_causality.html" />
+    <link rel="prev" title="Phát hiện dị thường" href="06_anomaly_detection.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -217,25 +218,25 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chuỗi thời gian tài chính</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="01_eda.html">1. Khám phá chuỗi giá tài chính</a></li>
-<li class="toctree-l1"><a class="reference internal" href="02_interpolation.html">2. So sánh nội suy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_stationarity.html">3. Kiểm định tính dừng</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_decomposition.html">4. Phân rã chuỗi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_feature_extraction.html">5. Trích xuất đặc trưng thời gian</a></li>
-<li class="toctree-l1"><a class="reference internal" href="06_anomaly_detection.html">6. Phát hiện dị thường</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">7. Ma trận đặc trưng và dự báo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="08_granger_causality.html">8. Kiểm định Granger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="01_eda.html">Khám phá chuỗi giá tài chính</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_interpolation.html">So sánh nội suy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_stationarity.html">Kiểm định tính dừng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_decomposition.html">Phân rã chuỗi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_feature_extraction.html">Trích xuất đặc trưng thời gian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_anomaly_detection.html">Phát hiện dị thường</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Ma trận đặc trưng và dự báo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_granger_causality.html">Kiểm định Granger</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Ảnh X-quang ngực</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../image/01_eda.html">9. Khám phá ảnh X-quang</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/02_resizing.html">10. Kích thước và chất lượng ảnh</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/03_color_space.html">11. Không gian màu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/04_normalization.html">12. Chuẩn hóa và kiểm định KS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/05_augmentation.html">13. Tăng cường dữ liệu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/06_ablation_study.html">14. Ablation Study</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/07_pca.html">15. PCA và trực quan hóa đặc trưng ảnh</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../image/08_edge_detection.html">16. Phát hiện cạnh và ANOVA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/01_eda.html">Khám phá ảnh X-quang</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/02_resizing.html">Kích thước và chất lượng ảnh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/03_color_space.html">Không gian màu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/04_normalization.html">Chuẩn hóa và kiểm định KS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/05_augmentation.html">Tăng cường dữ liệu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/06_ablation_study.html">Ablation Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/07_pca.html">PCA và trực quan hóa đặc trưng ảnh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../image/08_edge_detection.html">Phát hiện cạnh và ANOVA</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng kết</span></p>
 <ul class="nav bd-sidenav">
@@ -390,7 +391,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>7. Ma trận đặc trưng và dự báo</h1>
+    <h1>Ma trận đặc trưng và dự báo</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -400,8 +401,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thiet-ke-thuc-nghiem">Thiết kế thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua">Kết quả</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
 </ul>
             </nav>
@@ -415,12 +416,17 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="ma-tran-dac-trung-va-du-bao">
-<h1>7. Ma trận đặc trưng và dự báo<a class="headerlink" href="#ma-tran-dac-trung-va-du-bao" title="Link to this heading">#</a></h1>
+<h1>Ma trận đặc trưng và dự báo<a class="headerlink" href="#ma-tran-dac-trung-va-du-bao" title="Link to this heading">#</a></h1>
+<p><strong>Đặc trưng tiền xử lý có giúp Random Forest dự báo tốt hơn lấy giá phiên hiện tại?</strong></p>
+<section id="thiet-ke-thuc-nghiem">
+<h2>Thiết kế thực nghiệm<a class="headerlink" href="#thiet-ke-thuc-nghiem" title="Link to this heading">#</a></h2>
 <p>Mục tiêu là giá đóng cửa phiên t+1 khi đã biết phiên t. Chọn p từ lag PACF có ý nghĩa của sai phân tập train, tối đa 30. Ghép giá hiện tại, lag t−1 đến t−p, thống kê trượt, lịch và điểm cuối STL của cửa sổ 63 phiên quá khứ. Chia theo thời gian 80/20. Nhãn train phải trước ngày bắt đầu test, tránh nhãn train chạm phiên test. So sánh Random Forest với persistence <span class="math notranslate nohighlight">\(\hat y_{t+1}=y_t\)</span> bằng MAE và RMSE.</p>
-<section id="chuan-bi">
-<h2>Chuẩn bị<a class="headerlink" href="#chuan-bi" title="Link to this heading">#</a></h2>
-<p>Mỗi chương tự nạp dữ liệu và không dùng biến của chương khác. Code hỗ trợ nằm trong <code class="docutils literal notranslate"><span class="pre">src/</span></code>, có chú thích tiếng Việt. Seed bằng 42. Thông báo và tên cột kết quả dùng tiếng Anh.</p>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -441,18 +447,15 @@
     <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">project_root</span><span class="p">))</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_directories</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.notebook</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_metrics</span><span class="p">,</span> <span class="n">show_run</span><span class="p">,</span> <span class="n">show_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.utils.capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">capture_output</span>
 
 <span class="n">create_directories</span><span class="p">()</span>
 
 <span class="c1"># hiển thị hình ngay trong notebook kể cả khi chạy từ môi trường build tự động</span>
 <span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="n">run_line_magic</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">,</span> <span class="s2">"inline"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tải dữ liệu nếu máy chưa có và lấy chuỗi giá đóng cửa Visa</span>
+
+<span class="c1"># tải dữ liệu nếu máy chưa có và lấy chuỗi giá đóng cửa Visa</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.data_loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_prices</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">src.time_series</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">time_series</span>
 
@@ -461,23 +464,97 @@
 </pre></div>
 </div>
 </div>
+</details>
 </div>
-</section>
-<section id="thuc-nghiem">
-<h2>Thực nghiệm<a class="headerlink" href="#thuc-nghiem" title="Link to this heading">#</a></h2>
-<p>Các bảng được in trực tiếp và lưu trong <code class="docutils literal notranslate"><span class="pre">results/metrics/</span></code>. Hình được lưu trong <code class="docutils literal notranslate"><span class="pre">results/figures/</span></code>. Không thay số đo bằng giá trị giả định.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># mặc định nạp model đã tải, đặt retrain=True nếu muốn huấn luyện lại</span>
-<span class="n">forecast_scores</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">run_forecast</span><span class="p">(</span><span class="n">visa_close</span><span class="p">,</span> <span class="n">retrain</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+    <span class="c1"># mặc định nạp model đã tải, đặt retrain=True nếu muốn huấn luyện lại</span>
+    <span class="n">forecast_scores</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">run_forecast</span><span class="p">(</span><span class="n">visa_close</span><span class="p">,</span> <span class="n">retrain</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="c1"># lượng hóa chênh lệch với mốc persistence thay vì chỉ báo cáo một score</span>
+    <span class="n">rmse_difference</span> <span class="o">=</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"random_forest"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span> <span class="o">-</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"persistence"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Random Forest minus persistence RMSE: </span><span class="si">{</span><span class="n">rmse_difference</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">feature_difference</span> <span class="o">=</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"change_forest_full"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span> <span class="o">-</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"change_forest_lag_only"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Full minus lag-only change forest RMSE: </span><span class="si">{</span><span class="n">feature_difference</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+</div>
+</section>
+<section id="ket-qua">
+<h2>Kết quả<a class="headerlink" href="#ket-qua" title="Link to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">forecast_scores</span><span class="p">,</span> <span class="s2">"MAE và RMSE trên cùng 353 phiên test"</span><span class="p">)</span>
+<span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PACF lag count selected on training data: 18
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loaded the trained Random Forest model.
+<div class="output text_html"><figure class="result-table-wrap"><figcaption>MAE và RMSE trên cùng 353 phiên test</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="MAE và RMSE trên cùng 353 phiên test"><table class="dataframe result-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mae</th>
+      <th>rmse</th>
+      <th>train_count</th>
+      <th>test_count</th>
+    </tr>
+    <tr>
+      <th>model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>random_forest</th>
+      <td>3.9413</td>
+      <td>4.6854</td>
+      <td>1346</td>
+      <td>353</td>
+    </tr>
+    <tr>
+      <th>persistence</th>
+      <td>0.7914</td>
+      <td>1.062</td>
+      <td>1346</td>
+      <td>353</td>
+    </tr>
+    <tr>
+      <th>change_forest_lag_only</th>
+      <td>0.7902</td>
+      <td>1.0661</td>
+      <td>1346</td>
+      <td>353</td>
+    </tr>
+    <tr>
+      <th>change_forest_full</th>
+      <td>0.7902</td>
+      <td>1.0632</td>
+      <td>1346</td>
+      <td>353</td>
+    </tr>
+    <tr>
+      <th>validation_choice</th>
+      <td>0.7914</td>
+      <td>1.062</td>
+      <td>1346</td>
+      <td>353</td>
+    </tr>
+  </tbody>
+</table></div></figure></div><img alt="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" src="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" />
+<div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>PACF lag count selected on training data: 18
+Loaded the trained Random Forest model.
    features  weight      rmse
 0  lag_only    0.00  0.812357
 4      full    0.00  0.812357
@@ -487,42 +564,21 @@
 2  lag_only    0.50  0.826128
 7      full    1.00  0.834093
 3  lag_only    1.00  0.855611
-Selected using chronological validation: {'features': 'lag_only', 'weight': 0.0, 'rmse': 0.8123572050178748}
-</pre></div>
-</div>
-<img alt="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" src="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                             mae      rmse  train_count  test_count
+Selected using chronological validation: {&#x27;features&#x27;: &#x27;lag_only&#x27;, &#x27;weight&#x27;: 0.0, &#x27;rmse&#x27;: 0.8123572050178748}
+                             mae      rmse  train_count  test_count
 model                                                              
 random_forest           3.941345  4.685428         1346         353
 persistence             0.791416  1.062046         1346         353
 change_forest_lag_only  0.790218  1.066074         1346         353
 change_forest_full      0.790158  1.063223         1346         353
 validation_choice       0.791416  1.062046         1346         353
-</pre></div>
-</div>
-</div>
+Random Forest minus persistence RMSE: 3.623382
+Full minus lag-only change forest RMSE: -0.002851</pre></details></div></div>
 </div>
 </section>
 <section id="phan-tich-va-gioi-han">
 <h2>Phân tích và giới hạn<a class="headerlink" href="#phan-tich-va-gioi-han" title="Link to this heading">#</a></h2>
 <p>Random Forest dự báo trực tiếp mức giá khó ngoại suy khi chuỗi tăng vượt miền train. Hai Random Forest đối chứng cùng học mức thay đổi <span class="math notranslate nohighlight">\(y_{t+1}-y_t\)</span> và cộng lại giá phiên hiện tại. Chúng dùng cùng tham số, ngày train/test, chỉ khác bộ đầu vào lag cơ bản hoặc đầy đủ. <code class="docutils literal notranslate"><span class="pre">validation_choice</span></code> chọn thêm trọng số thay đổi từ 20% cuối của tập train theo thời gian. Trọng số bằng 0 tương ứng persistence. Tập test dùng giá phiên trước khi giá đó đã quan sát được.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># lượng hóa chênh lệch với mốc persistence thay vì chỉ báo cáo một score</span>
-<span class="n">rmse_difference</span> <span class="o">=</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"random_forest"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span> <span class="o">-</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"persistence"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Random Forest minus persistence RMSE: </span><span class="si">{</span><span class="n">rmse_difference</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">feature_difference</span> <span class="o">=</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"change_forest_full"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span> <span class="o">-</span> <span class="n">forecast_scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"change_forest_lag_only"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Full minus lag-only change forest RMSE: </span><span class="si">{</span><span class="n">feature_difference</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Random Forest minus persistence RMSE: 3.623382
-Full minus lag-only change forest RMSE: -0.002851
-</pre></div>
-</div>
-</div>
-</div>
 </section>
 </section>
 
@@ -562,7 +618,7 @@ Full minus lag-only change forest RMSE: -0.002851
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">6. Phát hiện dị thường</p>
+        <p class="prev-next-title">Phát hiện dị thường</p>
       </div>
     </a>
     <a class="right-next"
@@ -570,7 +626,7 @@ Full minus lag-only change forest RMSE: -0.002851
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">8. Kiểm định Granger</p>
+        <p class="prev-next-title">Kiểm định Granger</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -592,8 +648,8 @@ Full minus lag-only change forest RMSE: -0.002851
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thiet-ke-thuc-nghiem">Thiết kế thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua">Kết quả</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
 </ul>
   </nav></div>

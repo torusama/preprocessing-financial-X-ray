@@ -1,24 +1,12 @@
 # Tổng kết và giới hạn
 
-Đồ án dùng cùng một quy trình cho cả hai dạng dữ liệu: khảo sát dữ liệu gốc,
-so sánh các phép xử lý, đo tác động và kiểm tra cách đánh giá.
+**Persistence có RMSE thấp nhất ở dự báo Visa. Các mô hình ảnh vẫn khó nhận diện
+lớp hiếm, kể cả khi Accuracy tăng.**
 
-Ở phần chuỗi thời gian, các thí nghiệm nội suy và phân rã toàn chuỗi là hồi cứu.
-Dự báo dùng ma trận riêng với đặc trưng chỉ đọc dữ liệu đến cuối phiên hiện tại,
-chia theo thời gian và đối chiếu dự báo persistence. Cần đọc bảng MAE/RMSE trước
-khi kết luận Random Forest tốt hơn mốc đơn giản.
+Theo đề, phần (a) dùng chuỗi thời gian và phần (b) dùng ảnh số. Bảng và biểu đồ
+chi tiết được xuất từ code ở từng chương và lưu trong `results/`.
 
-Ở phần ảnh, chia theo bệnh nhân và nhóm ảnh gần trùng là điều kiện quan trọng
-trước khi so sánh mô hình. Accuracy dễ bị chi phối bởi lớp `No Finding`, nên báo
-cáo thêm F1-macro. Thay đổi kích thước, không gian màu, chuẩn hóa và augmentation
-được so sánh riêng trên cùng danh sách train/test. Các cấu hình chưa hội tụ phải
-được nhìn nhận riêng, không xem thứ hạng của chúng là bằng chứng chắc chắn.
-
-Các kết quả cụ thể nằm trong bảng và biểu đồ ở từng chương, đồng thời được lưu
-thành CSV/PNG trong `results/`. Các bảng này là nguồn để viết nhận xét định lượng,
-không thay bằng số liệu tham khảo của một bài làm khác.
-
-## Kết quả thực nghiệm đã kiểm tra
+## Chuỗi thời gian tài chính
 
 Chuỗi giá Visa có 1.762 phiên. Trong thí nghiệm che 88 giá trị, linear đạt
 RMSE 0,5026, thấp hơn forward fill 0,7206 và polynomial bậc 2 là 0,6175.
@@ -27,6 +15,11 @@ RMSE 0,5026, thấp hơn forward fill 0,7206 và polynomial bậc 2 là 0,6175.
 Giá gốc chưa được các kiểm định ủng hộ tính dừng: ADF p=0,9527 và KPSS p=0,01
 ở biên bảng tra. Sai phân bậc 1, bậc 2 và log-return được cả ba kiểm định ủng hộ.
 Ưu tiên sai phân bậc 1 thay vì sai phân thêm khi đã đạt mục tiêu tính dừng.
+
+So sánh ba cách phân rã trên cùng 1.758 phiên hợp lệ. Tỉ lệ phương sai phần dư
+của mô hình cộng là 0,0004214, mô hình nhân là 0,0004222, và STL là 0,0009509.
+Dự báo dùng đặc trưng STL tính đến phiên hiện tại để tránh đọc dữ liệu tương lai.
+[Chương phân rã chuỗi](time_series/04_decomposition.ipynb).
 
 | Mô hình dự báo | MAE | RMSE | Số phiên test |
 | --- | ---: | ---: | ---: |
@@ -46,6 +39,8 @@ persistence về RMSE. Validation chọn trọng số thay đổi bằng 0, nên
 Granger còn hai hướng sau hiệu chỉnh FDR: AXP→JPM và MA→AXP, cùng adjusted
 p-value khoảng 0,0481 với năm lag cố định. Kết quả gần mức 0,05 và phụ thuộc
 cấu hình, cần diễn giải thận trọng.
+
+## Ảnh X-quang ngực
 
 Toàn bộ 7.000 ảnh giữ lại sau kiểm tra file trùng tuyệt đối. Có 212 cặp gần
 trùng theo pHash, liên quan 4,9% số ảnh, được gộp nhóm trước khi chia tập.
@@ -81,6 +76,21 @@ cỡ chuẩn cân bằng mức giữ chi tiết ảnh và dung lượng. Ba các
 có chênh lệch F1-macro nhỏ. Augmentation nâng F1-macro từ 0,1725 lên 0,1803
 và recall `Effusion` từ 7,04% lên 11,27%. Cần thêm lần chia để kiểm tra độ
 ổn định của các chênh lệch này. [Bảng và biểu đồ recall của ablation](image/06_ablation_study.ipynb).
+
+### Đối chứng PCA và phát hiện cạnh
+
+| Biểu diễn ảnh 64×64 | Số đặc trưng | Accuracy | F1-macro | Balanced accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Pixel mức xám | 4.096 | 67,25% | 0,1725 | 17,62% |
+| PCA chỉ fit trên train | 50 | 73,79% | 0,1417 | 16,59% |
+| Mật độ cạnh | 6 | 74,14% | 0,1419 | 16,67% |
+
+Trên cùng train/test và cấu hình Logistic Regression, PCA nén đầu vào từ
+4.096 xuống 50 chiều. F1-macro và balanced accuracy đều giảm. Sáu mật độ
+cạnh cho điểm trùng mốc lớp đa số, phù hợp với kích thước hiệu ứng nhỏ của
+ANOVA. Kết quả này áp dụng cho biểu diễn mật độ cạnh toàn ảnh.
+
+### Chọn cấu hình bằng validation
 
 | Mô hình trên tập test | Accuracy | F1-macro | Balanced accuracy |
 | --- | ---: | ---: | ---: |

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>16. Phát hiện cạnh và ANOVA &#8212; Tiền xử lý dữ liệu tài chính và ảnh X-quang</title>
+    <title>Phát hiện cạnh và ANOVA &#8212; Tiền xử lý dữ liệu tài chính và ảnh X-quang</title>
   
   
   
@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=44cdc9c7" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -67,7 +68,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Tổng kết và giới hạn" href="../report.html" />
-    <link rel="prev" title="15. PCA và trực quan hóa đặc trưng ảnh" href="07_pca.html" />
+    <link rel="prev" title="PCA và trực quan hóa đặc trưng ảnh" href="07_pca.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -217,25 +218,25 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Chuỗi thời gian tài chính</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../time_series/01_eda.html">1. Khám phá chuỗi giá tài chính</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/02_interpolation.html">2. So sánh nội suy</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/03_stationarity.html">3. Kiểm định tính dừng</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/04_decomposition.html">4. Phân rã chuỗi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/05_feature_extraction.html">5. Trích xuất đặc trưng thời gian</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/06_anomaly_detection.html">6. Phát hiện dị thường</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/07_forecasting.html">7. Ma trận đặc trưng và dự báo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../time_series/08_granger_causality.html">8. Kiểm định Granger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/01_eda.html">Khám phá chuỗi giá tài chính</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/02_interpolation.html">So sánh nội suy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/03_stationarity.html">Kiểm định tính dừng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/04_decomposition.html">Phân rã chuỗi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/05_feature_extraction.html">Trích xuất đặc trưng thời gian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/06_anomaly_detection.html">Phát hiện dị thường</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/07_forecasting.html">Ma trận đặc trưng và dự báo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time_series/08_granger_causality.html">Kiểm định Granger</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Ảnh X-quang ngực</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="01_eda.html">9. Khám phá ảnh X-quang</a></li>
-<li class="toctree-l1"><a class="reference internal" href="02_resizing.html">10. Kích thước và chất lượng ảnh</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03_color_space.html">11. Không gian màu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04_normalization.html">12. Chuẩn hóa và kiểm định KS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="05_augmentation.html">13. Tăng cường dữ liệu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="06_ablation_study.html">14. Ablation Study</a></li>
-<li class="toctree-l1"><a class="reference internal" href="07_pca.html">15. PCA và trực quan hóa đặc trưng ảnh</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">16. Phát hiện cạnh và ANOVA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="01_eda.html">Khám phá ảnh X-quang</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_resizing.html">Kích thước và chất lượng ảnh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_color_space.html">Không gian màu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_normalization.html">Chuẩn hóa và kiểm định KS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_augmentation.html">Tăng cường dữ liệu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_ablation_study.html">Ablation Study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_pca.html">PCA và trực quan hóa đặc trưng ảnh</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Phát hiện cạnh và ANOVA</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng kết</span></p>
 <ul class="nav bd-sidenav">
@@ -390,7 +391,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>16. Phát hiện cạnh và ANOVA</h1>
+    <h1>Phát hiện cạnh và ANOVA</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -400,8 +401,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thiet-ke-thuc-nghiem">Thiết kế thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua">Kết quả</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
 </ul>
             </nav>
@@ -415,12 +416,17 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="phat-hien-canh-va-anova">
-<h1>16. Phát hiện cạnh và ANOVA<a class="headerlink" href="#phat-hien-canh-va-anova" title="Link to this heading">#</a></h1>
+<h1>Phát hiện cạnh và ANOVA<a class="headerlink" href="#phat-hien-canh-va-anova" title="Link to this heading">#</a></h1>
+<p><strong>Mật độ cạnh có khác giữa các lớp và mức khác biệt lớn đến đâu?</strong></p>
+<section id="thiet-ke-thuc-nghiem">
+<h2>Thiết kế thực nghiệm<a class="headerlink" href="#thiet-ke-thuc-nghiem" title="Link to this heading">#</a></h2>
 <p>Sobel và Prewitt dùng độ lớn gradient chuẩn hóa theo cực đại mỗi ảnh, thử ngưỡng 0,15 và 0,30. Canny thử (50,100), (100,200) trên ảnh 8-bit 64×64. Cấu hình cố định trước khi đánh giá. Edge Density bằng số pixel cạnh chia tổng số pixel. ANOVA một chiều kiểm tra giả thuyết trung bình mật độ cạnh bằng nhau giữa sáu lớp.</p>
-<section id="chuan-bi">
-<h2>Chuẩn bị<a class="headerlink" href="#chuan-bi" title="Link to this heading">#</a></h2>
-<p>Mỗi chương tự nạp dữ liệu và không dùng biến của chương khác. Code hỗ trợ nằm trong <code class="docutils literal notranslate"><span class="pre">src/</span></code>, có chú thích tiếng Việt. Seed bằng 42. Thông báo và tên cột kết quả dùng tiếng Anh.</p>
-<div class="cell docutils container">
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -441,56 +447,112 @@
     <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">project_root</span><span class="p">))</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_directories</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.notebook</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_metrics</span><span class="p">,</span> <span class="n">show_run</span><span class="p">,</span> <span class="n">show_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.utils.capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">capture_output</span>
 
 <span class="n">create_directories</span><span class="p">()</span>
 
 <span class="c1"># hiển thị hình ngay trong notebook kể cả khi chạy từ môi trường build tự động</span>
 <span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="n">run_line_magic</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">,</span> <span class="s2">"inline"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># chuẩn bị manifest có nhãn, bệnh nhân, nhóm gần trùng và tập train hoặc test</span>
+
+<span class="c1"># chuẩn bị manifest có nhãn, bệnh nhân, nhóm gần trùng và tập train hoặc test</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">src.image</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">image_processing</span>
 
 <span class="n">image_manifest</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">prepare_images</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scoped images: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Scoped images: 7000
+</details>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+    <span class="c1"># tính trên toàn bộ ảnh đã scope với cùng kích thước</span>
+    <span class="n">edge_scores</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">compare_edges</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="thuc-nghiem">
-<h2>Thực nghiệm<a class="headerlink" href="#thuc-nghiem" title="Link to this heading">#</a></h2>
-<p>Các bảng được in trực tiếp và lưu trong <code class="docutils literal notranslate"><span class="pre">results/metrics/</span></code>. Hình được lưu trong <code class="docutils literal notranslate"><span class="pre">results/figures/</span></code>. Không thay số đo bằng giá trị giả định.</p>
-<div class="cell docutils container">
+<section id="ket-qua">
+<h2>Kết quả<a class="headerlink" href="#ket-qua" title="Link to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tính trên toàn bộ ảnh đã scope với cùng kích thước</span>
-<span class="n">edge_scores</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">compare_edges</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">edge_scores</span><span class="p">,</span> <span class="s2">"ANOVA và kích thước hiệu ứng của sáu cấu hình"</span><span class="p">)</span>
+<span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+</details>
 <div class="cell_output docutils container">
-<img alt="../_images/048d9930b3ffdd05bc1aa9486dc4ca13d5df240952f2bfcb34ef0f0fb10d2f10.png" src="../_images/048d9930b3ffdd05bc1aa9486dc4ca13d5df240952f2bfcb34ef0f0fb10d2f10.png" />
+<div class="output text_html"><figure class="result-table-wrap"><figcaption>ANOVA và kích thước hiệu ứng của sáu cấu hình</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="ANOVA và kích thước hiệu ứng của sáu cấu hình"><table class="dataframe result-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>f_stat</th>
+      <th>pvalue</th>
+      <th>eta_squared</th>
+    </tr>
+    <tr>
+      <th>configuration</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>canny_(100, 200)</th>
+      <td>18.5012</td>
+      <td>2.65e-18</td>
+      <td>0.0131</td>
+    </tr>
+    <tr>
+      <th>canny_(50, 100)</th>
+      <td>21.8068</td>
+      <td>9.76e-22</td>
+      <td>0.0154</td>
+    </tr>
+    <tr>
+      <th>prewitt_0.15</th>
+      <td>6.5131</td>
+      <td>4.74e-06</td>
+      <td>0.0046</td>
+    </tr>
+    <tr>
+      <th>prewitt_0.3</th>
+      <td>4.3546</td>
+      <td>5.86e-04</td>
+      <td>0.0031</td>
+    </tr>
+    <tr>
+      <th>sobel_0.15</th>
+      <td>6.5443</td>
+      <td>4.41e-06</td>
+      <td>0.0047</td>
+    </tr>
+    <tr>
+      <th>sobel_0.3</th>
+      <td>4.4171</td>
+      <td>5.11e-04</td>
+      <td>0.0031</td>
+    </tr>
+  </tbody>
+</table></div></figure></div><img alt="../_images/048d9930b3ffdd05bc1aa9486dc4ca13d5df240952f2bfcb34ef0f0fb10d2f10.png" src="../_images/048d9930b3ffdd05bc1aa9486dc4ca13d5df240952f2bfcb34ef0f0fb10d2f10.png" />
 <img alt="../_images/df914958a00e11b290c81334e55287d4db66d16466d65a2b6598829b70763240.png" src="../_images/df914958a00e11b290c81334e55287d4db66d16466d65a2b6598829b70763240.png" />
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                     f_stat        pvalue  eta_squared
+<div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>f_stat        pvalue  eta_squared
 configuration                                         
 canny_(100, 200)  18.501201  2.654660e-18     0.013054
 canny_(50, 100)   21.806818  9.759188e-22     0.015350
 prewitt_0.15       6.513071  4.736371e-06     0.004635
 prewitt_0.3        4.354574  5.857072e-04     0.003103
 sobel_0.15         6.544263  4.412156e-06     0.004657
-sobel_0.3          4.417105  5.110402e-04     0.003148
-</pre></div>
-</div>
-</div>
+sobel_0.3          4.417105  5.110402e-04     0.003148</pre></details></div></div>
 </div>
 </section>
 <section id="phan-tich-va-gioi-han">
@@ -535,7 +597,7 @@ sobel_0.3          4.417105  5.110402e-04     0.003148
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">15. PCA và trực quan hóa đặc trưng ảnh</p>
+        <p class="prev-next-title">PCA và trực quan hóa đặc trưng ảnh</p>
       </div>
     </a>
     <a class="right-next"
@@ -565,8 +627,8 @@ sobel_0.3          4.417105  5.110402e-04     0.003148
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-bi">Chuẩn bị</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuc-nghiem">Thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thiet-ke-thuc-nghiem">Thiết kế thực nghiệm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua">Kết quả</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
 </ul>
   </nav></div>
