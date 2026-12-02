@@ -5,6 +5,11 @@ của Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.
 
 **Võ Tấn An · MSSV 24127318**
 
+[GitHub mã nguồn](https://github.com/torusama/preprocessing-financial-X-ray) ·
+[Notebook](https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book) ·
+[Dữ liệu đã chuẩn bị](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data) ·
+[Model đã huấn luyện](https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2)
+
 ## Mục tiêu đồ án
 
 Khảo sát dữ liệu gốc, xây dựng quy trình tiền xử lý và đo tác động của từng
@@ -31,6 +36,32 @@ Nguồn dữ liệu là [NIH Chest X-rays trên Kaggle](https://www.kaggle.com/d
 - [Ablation ảnh](image/06_ablation_study.ipynb) báo Accuracy, F1-macro và recall từng lớp.
 - [Tổng kết và giới hạn](report.md) đối chiếu kết quả của cả hai phần.
 
-Mỗi chương là một notebook có thể chạy độc lập. Cài môi trường Python 3.11,
-chạy `python -m src.setup` để chuẩn bị dữ liệu và `python -m src.build`
-để chạy toàn bộ notebook và dựng book. [Hướng dẫn chạy lại](https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai).
+## Mã nguồn và tài nguyên
+
+| Tài nguyên | Nội dung và phiên bản |
+| --- | --- |
+| [GitHub repository](https://github.com/torusama/preprocessing-financial-X-ray) | Mã Python, nguồn Jupyter Book và lịch sử thực hiện |
+| [Notebook chuỗi thời gian](https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book/time_series) · [Notebook ảnh](https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book/image) | 16 file `.ipynb` có code, bảng, hình và phân tích |
+| [Gói dữ liệu Kaggle](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data) | Notebook v2 xuất 14 ZIP chứa 7.000 ảnh gốc, metadata và bảng giá |
+| [Bộ model Kaggle v2](https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2) | `models_bundle.bin` chứa model, cấu hình và manifest chia train/test |
+| [Job huấn luyện chính](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-training) | Notebook v4 huấn luyện Random Forest và Logistic Regression trên CPU |
+| [Thử nghiệm DenseNet GPU](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy) | Notebook v1 có checkpoint và bảng kết quả của thử nghiệm bổ sung |
+| [Phiên bản và SHA-256](https://github.com/torusama/preprocessing-financial-X-ray/blob/main/artifacts.json) | Định danh chính xác các phiên bản được tải và mã kiểm tra tài nguyên |
+
+## Chạy lại bài
+
+Cài môi trường Python 3.11 theo README, sau đó chạy từ thư mục gốc repository.
+Đăng nhập Kaggle một lần trên máy.
+
+```bash
+python -m kaggle auth login
+python -m src.setup
+python -m src.build
+```
+
+`src.setup` tải dữ liệu và model theo phiên bản trong `artifacts.json`.
+`src.build` thực thi cả 16 notebook theo mục lục và xuất
+`book/_build/html/index.html`. Để chạy một chương, dùng `python -m notebook`,
+mở file `.ipynb`, chọn môi trường ảo rồi **Run All**.
+[Hướng dẫn cài đặt tiếng Việt](https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai) ·
+[English quick start](https://github.com/torusama/preprocessing-financial-X-ray#quick-start).

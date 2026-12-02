@@ -208,9 +208,29 @@ def write_notebook(path, title, theory, setup, code, discussion, interpretation=
         nbformat.v4.new_code_cell(presentation, metadata={"tags": ["hide-input"]}),
         nbformat.v4.new_markdown_cell(f"## Phân tích và giới hạn\n\n{discussion}"),
     ]
+    notebook.cells.append(nbformat.v4.new_markdown_cell(notebook_resources(path)))
     output_path = ROOT / "book" / path
     output_path.parent.mkdir(parents=True, exist_ok=True)
     nbformat.write(notebook, output_path)
+
+
+# giữ liên kết tài nguyên khi người đọc mở riêng từng notebook
+def notebook_resources(path):
+    repository = "https://github.com/torusama/preprocessing-financial-X-ray"
+    source = (
+        "[NYSE](https://www.kaggle.com/datasets/dgawlik/nyse)"
+        if path.startswith("time_series/")
+        else "[NIH Chest X-rays](https://www.kaggle.com/datasets/nih-chest-xrays/data)"
+    )
+    return (
+        "## Mã nguồn và tài nguyên\n\n"
+        f"- [Notebook trên GitHub]({repository}/blob/main/book/{path}) · "
+        f"[Repository]({repository}) · [Cài đặt và chạy lại]({repository}/blob/main/README.vi.md#chay-lai).\n"
+        f"- Nguồn dữ liệu gốc {source}. "
+        "[Gói dữ liệu dùng trong bài, notebook v2](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data).\n"
+        "- [Bộ model và manifest Kaggle v2](https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2) · "
+        f"[Phiên bản và SHA-256]({repository}/blob/main/artifacts.json)."
+    )
 
 
 # tạo các chương chuỗi thời gian theo đúng thứ tự trong README

@@ -149,6 +149,11 @@ Các đối chứng Logistic Regression ở chương ablation dùng cùng mô h�
 - [Đề bài của môn học](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
 - [NYSE — Kaggle](https://www.kaggle.com/datasets/dgawlik/nyse).
 - [NIH Chest X-rays — Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data).
+- [Mã nguồn và 16 notebook trên GitHub](https://github.com/torusama/preprocessing-financial-X-ray).
+- [Gói dữ liệu dùng trong bài — Kaggle notebook v2](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data).
+- [Bộ model và manifest chia tập — Kaggle Dataset v2](https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2).
+- [Huấn luyện Random Forest và Logistic Regression — Kaggle notebook v4](https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-training).
+- [Trọng số CheXpert khởi tạo DenseNet-121](https://huggingface.co/itsomk/chexpert-densenet121/tree/81be45e4d43011e8f50e17d002190c76cb069edd).
 - Wang et al. (2017), *ChestX-ray8: Hospital-scale Chest X-ray Database and
   Benchmarks on Weakly-Supervised Classification and Localization of Common
   Thorax Diseases*, CVPR.
