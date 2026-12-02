@@ -34,10 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a3e8389" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -453,7 +453,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -493,7 +493,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># dùng chung vị trí thiếu và lưu điểm thật để đối chiếu</span>
     <span class="n">interpolation_scores</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">compare_interpolation</span><span class="p">(</span><span class="n">visa_close</span><span class="p">)</span>
 
@@ -515,75 +515,17 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">interpolation_scores</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"rmse"</span><span class="p">),</span> <span class="s2">"Sai số và Ljung–Box trên 88 điểm bị che"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">interpolation_summary</span> <span class="o">=</span> <span class="n">interpolation_scores</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"rmse"</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"mae"</span><span class="p">:</span> <span class="s2">"MAE"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">:</span> <span class="s2">"RMSE"</span><span class="p">,</span> <span class="s2">"restored"</span><span class="p">:</span> <span class="s2">"Số điểm"</span><span class="p">,</span> <span class="s2">"lb_stat"</span><span class="p">:</span> <span class="s2">"Ljung–Box"</span><span class="p">,</span> <span class="s2">"lb_pvalue"</span><span class="p">:</span> <span class="s2">"p-value"</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">interpolation_summary</span><span class="p">,</span> <span class="s2">"Sai số và Ljung–Box trên 88 điểm bị che"</span><span class="p">,</span> <span class="n">index_label</span><span class="o">=</span><span class="s2">"Phương pháp"</span><span class="p">)</span>
 <span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_html"><figure class="result-table-wrap"><figcaption>Sai số và Ljung–Box trên 88 điểm bị che</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Sai số và Ljung–Box trên 88 điểm bị che"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>mae</th>
-      <th>rmse</th>
-      <th>restored</th>
-      <th>lb_stat</th>
-      <th>lb_pvalue</th>
-    </tr>
-    <tr>
-      <th>method</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>linear</th>
-      <td>0.3658</td>
-      <td>0.5026</td>
-      <td>88</td>
-      <td>7.1822</td>
-      <td>0.7081</td>
-    </tr>
-    <tr>
-      <th>polynomial_2</th>
-      <td>0.4393</td>
-      <td>0.6175</td>
-      <td>88</td>
-      <td>18.7068</td>
-      <td>0.0441</td>
-    </tr>
-    <tr>
-      <th>polynomial_3</th>
-      <td>0.4559</td>
-      <td>0.6434</td>
-      <td>88</td>
-      <td>18.7143</td>
-      <td>0.044</td>
-    </tr>
-    <tr>
-      <th>cubic_spline</th>
-      <td>0.4559</td>
-      <td>0.6434</td>
-      <td>88</td>
-      <td>18.7142</td>
-      <td>0.044</td>
-    </tr>
-    <tr>
-      <th>forward_fill</th>
-      <td>0.4754</td>
-      <td>0.7206</td>
-      <td>88</td>
-      <td>8.3324</td>
-      <td>0.5964</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><img alt="../_images/764f350497d8fdcfaed8b0706e4f68a60b47406dc8ada4b36f752e0417a7699f.png" src="../_images/764f350497d8fdcfaed8b0706e4f68a60b47406dc8ada4b36f752e0417a7699f.png" />
+<div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Sai số và Ljung–Box trên 88 điểm bị che"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Sai số và Ljung–Box trên 88 điểm bị che</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Phương pháp</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">MAE</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">RMSE</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Số điểm</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Ljung–Box</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">p-value</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">linear</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,3658</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,5026</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">88</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">7,1822</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7081</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">polynomial_2</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,4393</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,6175</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">88</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">18,7068</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,0441</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">polynomial_3</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,4559</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,6434</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">88</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">18,7143</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,044</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">cubic_spline</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,4559</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,6434</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">88</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">18,7142</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,044</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">forward_fill</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,4754</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7206</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">88</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">8,3324</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,5964</td></tr></tbody></table></div></figure></div><img alt="../_images/764f350497d8fdcfaed8b0706e4f68a60b47406dc8ada4b36f752e0417a7699f.png" src="../_images/764f350497d8fdcfaed8b0706e4f68a60b47406dc8ada4b36f752e0417a7699f.png" />
 <div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>date      truth
 0  2010-04-23  24.147499
 1  2010-06-10  19.362499

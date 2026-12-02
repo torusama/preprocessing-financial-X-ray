@@ -34,10 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a3e8389" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -451,7 +451,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -487,7 +487,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># báo cáo toàn tập và vẽ ví dụ các cặp gần trùng để kiểm tra bằng mắt</span>
     <span class="n">class_counts</span><span class="p">,</span> <span class="n">duplicate_summary</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">run_image_eda</span><span class="p">()</span>
 </pre></div>
@@ -504,149 +504,25 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">class_counts</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">class_counts</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
     <span class="s2">"count"</span><span class="p">:</span> <span class="s2">"Số ảnh"</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">:</span> <span class="s2">"Tỉ lệ trong mẫu"</span><span class="p">,</span> <span class="s2">"ratio_to_smallest"</span><span class="p">:</span> <span class="s2">"Gấp lớp ít nhất"</span>
-<span class="p">}),</span> <span class="s2">"Sáu lớp trong mẫu NIH"</span><span class="p">)</span>
-<span class="n">show_table</span><span class="p">(</span><span class="n">duplicate_summary</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"Giá trị"</span><span class="p">}),</span> <span class="s2">"Kiểm kê ảnh trùng và gần trùng"</span><span class="p">)</span>
-<span class="n">show_table</span><span class="p">(</span><span class="n">read_metrics</span><span class="p">(</span><span class="s2">"image_split"</span><span class="p">),</span> <span class="s2">"Số ảnh theo lớp sau khi chia nhóm bệnh nhân"</span><span class="p">)</span>
+<span class="p">}),</span> <span class="s2">"Sáu lớp trong mẫu NIH"</span><span class="p">,</span> <span class="n">index_label</span><span class="o">=</span><span class="s2">"Lớp"</span><span class="p">,</span> <span class="n">percent_columns</span><span class="o">=</span><span class="p">(</span><span class="s2">"Tỉ lệ trong mẫu"</span><span class="p">,))</span>
+<span class="n">duplicates</span> <span class="o">=</span> <span class="n">duplicate_summary</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"Giá trị"</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"original_images"</span><span class="p">:</span> <span class="s2">"Ảnh gốc"</span><span class="p">,</span> <span class="s2">"exact_duplicates_removed"</span><span class="p">:</span> <span class="s2">"Ảnh trùng đã loại"</span><span class="p">,</span>
+    <span class="s2">"near_duplicate_pairs"</span><span class="p">:</span> <span class="s2">"Cặp gần trùng"</span><span class="p">,</span> <span class="s2">"near_duplicate_image_ratio"</span><span class="p">:</span> <span class="s2">"Ảnh thuộc cặp gần trùng (%)"</span><span class="p">,</span>
+    <span class="s2">"retained_images"</span><span class="p">:</span> <span class="s2">"Ảnh giữ lại"</span><span class="p">,</span> <span class="s2">"hamming_threshold"</span><span class="p">:</span> <span class="s2">"Ngưỡng Hamming"</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">duplicates</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Ảnh thuộc cặp gần trùng (%)"</span><span class="p">,</span> <span class="s2">"Giá trị"</span><span class="p">]</span> <span class="o">*=</span> <span class="mi">100</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">duplicates</span><span class="p">,</span> <span class="s2">"Kiểm kê ảnh trùng và gần trùng"</span><span class="p">)</span>
+<span class="n">split_counts</span> <span class="o">=</span> <span class="n">read_metrics</span><span class="p">(</span><span class="s2">"image_split"</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"train"</span><span class="p">:</span> <span class="s2">"Train"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">:</span> <span class="s2">"Test"</span><span class="p">})</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">split_counts</span><span class="p">[[</span><span class="s2">"Train"</span><span class="p">,</span> <span class="s2">"Test"</span><span class="p">]],</span> <span class="s2">"Số ảnh theo lớp sau khi chia nhóm bệnh nhân"</span><span class="p">,</span> <span class="n">index_label</span><span class="o">=</span><span class="s2">"Lớp"</span><span class="p">)</span>
 <span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_html"><figure class="result-table-wrap"><figcaption>Sáu lớp trong mẫu NIH</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Sáu lớp trong mẫu NIH"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Số ảnh</th>
-      <th>Tỉ lệ trong mẫu</th>
-      <th>Gấp lớp ít nhất</th>
-    </tr>
-    <tr>
-      <th>label</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>No Finding</th>
-      <td>5207</td>
-      <td>0.7439</td>
-      <td>54.2396</td>
-    </tr>
-    <tr>
-      <th>Infiltration</th>
-      <td>790</td>
-      <td>0.1129</td>
-      <td>8.2292</td>
-    </tr>
-    <tr>
-      <th>Atelectasis</th>
-      <td>347</td>
-      <td>0.0496</td>
-      <td>3.6146</td>
-    </tr>
-    <tr>
-      <th>Effusion</th>
-      <td>320</td>
-      <td>0.0457</td>
-      <td>3.3333</td>
-    </tr>
-    <tr>
-      <th>Nodule</th>
-      <td>240</td>
-      <td>0.0343</td>
-      <td>2.5</td>
-    </tr>
-    <tr>
-      <th>Cardiomegaly</th>
-      <td>96</td>
-      <td>0.0137</td>
-      <td>1</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><div class="output text_html"><figure class="result-table-wrap"><figcaption>Kiểm kê ảnh trùng và gần trùng</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Kiểm kê ảnh trùng và gần trùng"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Giá trị</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>original_images</th>
-      <td>7,000</td>
-    </tr>
-    <tr>
-      <th>exact_duplicates_removed</th>
-      <td>0</td>
-    </tr>
-    <tr>
-      <th>near_duplicate_pairs</th>
-      <td>212</td>
-    </tr>
-    <tr>
-      <th>near_duplicate_image_ratio</th>
-      <td>0.049</td>
-    </tr>
-    <tr>
-      <th>retained_images</th>
-      <td>7,000</td>
-    </tr>
-    <tr>
-      <th>hamming_threshold</th>
-      <td>4</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><div class="output text_html"><figure class="result-table-wrap"><figcaption>Số ảnh theo lớp sau khi chia nhóm bệnh nhân</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Số ảnh theo lớp sau khi chia nhóm bệnh nhân"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>test</th>
-      <th>train</th>
-    </tr>
-    <tr>
-      <th>label</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Atelectasis</th>
-      <td>69</td>
-      <td>278</td>
-    </tr>
-    <tr>
-      <th>Cardiomegaly</th>
-      <td>17</td>
-      <td>79</td>
-    </tr>
-    <tr>
-      <th>Effusion</th>
-      <td>71</td>
-      <td>249</td>
-    </tr>
-    <tr>
-      <th>Infiltration</th>
-      <td>156</td>
-      <td>634</td>
-    </tr>
-    <tr>
-      <th>No Finding</th>
-      <td>1055</td>
-      <td>4152</td>
-    </tr>
-    <tr>
-      <th>Nodule</th>
-      <td>55</td>
-      <td>185</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><img alt="../_images/e36e72f08418008abba264515030befb6799482586278f89ac3a42f81a2e31bf.png" src="../_images/e36e72f08418008abba264515030befb6799482586278f89ac3a42f81a2e31bf.png" />
+<div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Sáu lớp trong mẫu NIH"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Sáu lớp trong mẫu NIH</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Lớp</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Số ảnh</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Tỉ lệ trong mẫu</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Gấp lớp ít nhất</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">No Finding</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">5.207</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">74,39%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">54,2396</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Infiltration</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">790</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">11,29%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">8,2292</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Atelectasis</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">347</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4,96%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3,6146</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Effusion</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">320</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4,57%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3,3333</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Nodule</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">240</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3,43%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">2,5</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Cardiomegaly</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">96</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,37%</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1</td></tr></tbody></table></div></figure></div><div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Kiểm kê ảnh trùng và gần trùng"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Kiểm kê ảnh trùng và gần trùng</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Hạng mục</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Giá trị</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Ảnh gốc</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">7.000</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Ảnh trùng đã loại</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Cặp gần trùng</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">212</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Ảnh thuộc cặp gần trùng (%)</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4,9</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Ảnh giữ lại</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">7.000</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Ngưỡng Hamming</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4</td></tr></tbody></table></div></figure></div><div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Số ảnh theo lớp sau khi chia nhóm bệnh nhân"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Số ảnh theo lớp sau khi chia nhóm bệnh nhân</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Lớp</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Train</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Test</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Atelectasis</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">278</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">69</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Cardiomegaly</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">79</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">17</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Effusion</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">249</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">71</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Infiltration</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">634</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">156</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">No Finding</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4.152</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.055</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">Nodule</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">185</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">55</td></tr></tbody></table></div></figure></div><img alt="../_images/e36e72f08418008abba264515030befb6799482586278f89ac3a42f81a2e31bf.png" src="../_images/e36e72f08418008abba264515030befb6799482586278f89ac3a42f81a2e31bf.png" />
 <img alt="../_images/32368fa9e99a480f0165b90c7602775875065138709f0272af1b0dfc192a7a3c.png" src="../_images/32368fa9e99a480f0165b90c7602775875065138709f0272af1b0dfc192a7a3c.png" />
 <img alt="../_images/003ad10c62944dfa00a283a40efec1e33a0eee359cca90dd49e76cf4518dc299.png" src="../_images/003ad10c62944dfa00a283a40efec1e33a0eee359cca90dd49e76cf4518dc299.png" />
 <div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>count     ratio  ratio_to_smallest

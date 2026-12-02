@@ -34,10 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a3e8389" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -453,7 +453,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -493,7 +493,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># mặc định nạp model đã tải, đặt retrain=True nếu muốn huấn luyện lại</span>
     <span class="n">forecast_scores</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">run_forecast</span><span class="p">(</span><span class="n">visa_close</span><span class="p">,</span> <span class="n">retrain</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
@@ -516,68 +516,14 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">forecast_scores</span><span class="p">,</span> <span class="s2">"MAE và RMSE trên cùng 353 phiên test"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">forecast_scores</span><span class="p">,</span> <span class="s2">"MAE và RMSE trên cùng 353 phiên test"</span><span class="p">)</span>
 <span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_html"><figure class="result-table-wrap"><figcaption>MAE và RMSE trên cùng 353 phiên test</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="MAE và RMSE trên cùng 353 phiên test"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>mae</th>
-      <th>rmse</th>
-      <th>train_count</th>
-      <th>test_count</th>
-    </tr>
-    <tr>
-      <th>model</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>random_forest</th>
-      <td>3.9413</td>
-      <td>4.6854</td>
-      <td>1346</td>
-      <td>353</td>
-    </tr>
-    <tr>
-      <th>persistence</th>
-      <td>0.7914</td>
-      <td>1.062</td>
-      <td>1346</td>
-      <td>353</td>
-    </tr>
-    <tr>
-      <th>change_forest_lag_only</th>
-      <td>0.7902</td>
-      <td>1.0661</td>
-      <td>1346</td>
-      <td>353</td>
-    </tr>
-    <tr>
-      <th>change_forest_full</th>
-      <td>0.7902</td>
-      <td>1.0632</td>
-      <td>1346</td>
-      <td>353</td>
-    </tr>
-    <tr>
-      <th>validation_choice</th>
-      <td>0.7914</td>
-      <td>1.062</td>
-      <td>1346</td>
-      <td>353</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><img alt="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" src="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" />
+<div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="MAE và RMSE trên cùng 353 phiên test"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">MAE và RMSE trên cùng 353 phiên test</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">model</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">mae</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">rmse</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">train_count</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">test_count</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">random_forest</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3,9413</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">4,6854</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.346</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">353</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">persistence</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7914</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,062</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.346</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">353</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">change_forest_lag_only</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7902</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,0661</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.346</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">353</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">change_forest_full</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7902</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,0632</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.346</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">353</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">validation_choice</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7914</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,062</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.346</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">353</td></tr></tbody></table></div></figure></div><img alt="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" src="../_images/9421862fb8368d24f2b4a538d54a0d08a2f202f4c2980374a608e51fe7f5184a.png" />
 <div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>PACF lag count selected on training data: 18
 Loaded the trained Random Forest model.
    features  weight      rmse

@@ -34,10 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a3e8389" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -453,7 +453,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -493,7 +493,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># kiểm kê thời gian, giá trị thiếu, phân phối và cấu trúc tự tương quan</span>
     <span class="n">summary</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">run_eda</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
 
@@ -517,10 +517,11 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annual</span> <span class="o">=</span> <span class="n">read_metrics</span><span class="p">(</span><span class="s2">"ts_eda_by_year"</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">annual</span> <span class="o">=</span> <span class="n">read_metrics</span><span class="p">(</span><span class="s2">"ts_eda_by_year"</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
     <span class="s2">"last_close"</span><span class="p">:</span> <span class="s2">"Giá cuối năm"</span><span class="p">,</span> <span class="s2">"daily_log_return_std"</span><span class="p">:</span> <span class="s2">"Độ lệch chuẩn log-return"</span>
 <span class="p">})</span>
-<span class="n">show_table</span><span class="p">(</span><span class="n">annual</span><span class="p">,</span> <span class="s2">"Giá cuối năm và biến động ngày"</span><span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">annual</span><span class="p">,</span> <span class="s2">"Giá cuối năm và biến động ngày"</span><span class="p">,</span> <span class="n">index_label</span><span class="o">=</span><span class="s2">"Năm"</span><span class="p">,</span>
+           <span class="n">percent_columns</span><span class="o">=</span><span class="p">(</span><span class="s2">"Độ lệch chuẩn log-return"</span><span class="p">,))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">read_metrics</span><span class="p">(</span><span class="s2">"ts_eda_lag_summary"</span><span class="p">),</span> <span class="s2">"Tự tương quan của giá và log-return"</span><span class="p">)</span>
 <span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
@@ -528,92 +529,7 @@
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_html"><figure class="result-table-wrap"><figcaption>Giá cuối năm và biến động ngày</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Giá cuối năm và biến động ngày"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Giá cuối năm</th>
-      <th>Độ lệch chuẩn log-return</th>
-    </tr>
-    <tr>
-      <th>date</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2010</th>
-      <td>17.595</td>
-      <td>0.0208</td>
-    </tr>
-    <tr>
-      <th>2011</th>
-      <td>25.3825</td>
-      <td>0.0197</td>
-    </tr>
-    <tr>
-      <th>2012</th>
-      <td>37.895</td>
-      <td>0.0132</td>
-    </tr>
-    <tr>
-      <th>2013</th>
-      <td>55.67</td>
-      <td>0.0135</td>
-    </tr>
-    <tr>
-      <th>2014</th>
-      <td>65.55</td>
-      <td>0.0133</td>
-    </tr>
-    <tr>
-      <th>2015</th>
-      <td>77.55</td>
-      <td>0.0139</td>
-    </tr>
-    <tr>
-      <th>2016</th>
-      <td>78.02</td>
-      <td>0.0135</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><div class="output text_html"><figure class="result-table-wrap"><figcaption>Tự tương quan của giá và log-return</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Tự tương quan của giá và log-return"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>price_acf</th>
-      <th>return_acf</th>
-    </tr>
-    <tr>
-      <th>lag</th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>1</th>
-      <td>0.9995</td>
-      <td>-0.059</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>0.998</td>
-      <td>-0.0512</td>
-    </tr>
-    <tr>
-      <th>10</th>
-      <td>0.9964</td>
-      <td>0.0042</td>
-    </tr>
-    <tr>
-      <th>20</th>
-      <td>0.9931</td>
-      <td>0.0371</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><img alt="../_images/d1303a60f3cef7ae4c5ec4a4aece7d9d988e7e588c9963ef66cb36cfbc67b311.png" src="../_images/d1303a60f3cef7ae4c5ec4a4aece7d9d988e7e588c9963ef66cb36cfbc67b311.png" />
+<div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Giá cuối năm và biến động ngày"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Giá cuối năm và biến động ngày</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Năm</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Giá cuối năm</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Độ lệch chuẩn log-return</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2010</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">17,595</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">2,08%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2011</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">25,3825</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,97%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2012</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">37,895</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,32%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2013</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">55,67</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,35%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2014</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">65,55</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,33%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2015</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">77,55</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,39%</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">2016</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">78,02</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1,35%</td></tr></tbody></table></div></figure></div><div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tự tương quan của giá và log-return"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Tự tương quan của giá và log-return</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">lag</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">price_acf</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">return_acf</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">1</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,9995</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-0,059</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">5</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,998</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-0,0512</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">10</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,9964</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,0042</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">20</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,9931</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,0371</td></tr></tbody></table></div></figure></div><img alt="../_images/d1303a60f3cef7ae4c5ec4a4aece7d9d988e7e588c9963ef66cb36cfbc67b311.png" src="../_images/d1303a60f3cef7ae4c5ec4a4aece7d9d988e7e588c9963ef66cb36cfbc67b311.png" />
 <img alt="../_images/ed36cfd570555abba2ba8e621405e2d538699839deafa51597dfb9df4044233e.png" src="../_images/ed36cfd570555abba2ba8e621405e2d538699839deafa51597dfb9df4044233e.png" />
 <img alt="../_images/20a875a41830314bcddd9f8ffd2932a0964b791917d76c91b92926a478ad5b77.png" src="../_images/20a875a41830314bcddd9f8ffd2932a0964b791917d76c91b92926a478ad5b77.png" />
 <div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>count       mean        std        min        25%        50%        75%         max  missing

@@ -34,10 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a3e8389" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -453,7 +453,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -493,7 +493,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># phát hiện và đánh dấu dị thường nhưng không tự xóa biến động thị trường</span>
     <span class="n">anomaly_scores</span> <span class="o">=</span> <span class="n">time_series</span><span class="o">.</span><span class="n">compare_anomalies</span><span class="p">(</span><span class="n">visa_close</span><span class="p">,</span> <span class="n">prices</span><span class="p">)</span>
 </pre></div>
@@ -510,7 +510,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">anomaly_scores</span><span class="p">,</span> <span class="s2">"Số phiên gắn cờ theo phương pháp"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">anomaly_scores</span><span class="p">,</span> <span class="s2">"Số phiên gắn cờ theo phương pháp"</span><span class="p">)</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">read_metrics</span><span class="p">(</span><span class="s2">"ts_anomaly_jaccard"</span><span class="p">),</span> <span class="s2">"Độ chồng lấn Jaccard"</span><span class="p">)</span>
 <span class="n">cases</span> <span class="o">=</span> <span class="n">read_metrics</span><span class="p">(</span><span class="s2">"ts_anomaly_cases"</span><span class="p">)</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">cases</span><span class="p">[[</span><span class="s2">"visa_log_return_pct"</span><span class="p">,</span> <span class="s2">"peer_median_log_return_pct"</span><span class="p">,</span> <span class="s2">"peer_same_direction"</span><span class="p">]],</span>
@@ -521,112 +521,7 @@
 </div>
 </details>
 <div class="cell_output docutils container">
-<div class="output text_html"><figure class="result-table-wrap"><figcaption>Số phiên gắn cờ theo phương pháp</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Số phiên gắn cờ theo phương pháp"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>count</th>
-      <th>ratio</th>
-      <th>evaluated_sessions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>zscore</th>
-      <td>0</td>
-      <td>0</td>
-      <td>1700</td>
-    </tr>
-    <tr>
-      <th>isolation_forest</th>
-      <td>85</td>
-      <td>0.05</td>
-      <td>1700</td>
-    </tr>
-    <tr>
-      <th>stl_residual</th>
-      <td>51</td>
-      <td>0.03</td>
-      <td>1700</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><div class="output text_html"><figure class="result-table-wrap"><figcaption>Độ chồng lấn Jaccard</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Độ chồng lấn Jaccard"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>zscore</th>
-      <th>isolation_forest</th>
-      <th>stl_residual</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>zscore</th>
-      <td>1</td>
-      <td>0</td>
-      <td>0</td>
-    </tr>
-    <tr>
-      <th>isolation_forest</th>
-      <td>0</td>
-      <td>1</td>
-      <td>0.0543</td>
-    </tr>
-    <tr>
-      <th>stl_residual</th>
-      <td>0</td>
-      <td>0.0543</td>
-      <td>1</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><div class="output text_html"><figure class="result-table-wrap"><figcaption>Biến động Visa và ba mã đối chiếu ở các phiên được thảo luận</figcaption><div class="result-table-scroll" tabindex="0" role="region" aria-label="Biến động Visa và ba mã đối chiếu ở các phiên được thảo luận"><table class="dataframe result-table">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>visa_log_return_pct</th>
-      <th>peer_median_log_return_pct</th>
-      <th>peer_same_direction</th>
-    </tr>
-    <tr>
-      <th>date</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2014-10-30</th>
-      <td>9.7527</td>
-      <td>0.4518</td>
-      <td>3</td>
-    </tr>
-    <tr>
-      <th>2013-07-31</th>
-      <td>-7.8368</td>
-      <td>0.7203</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <th>2016-01-29</th>
-      <td>7.1787</td>
-      <td>3.8025</td>
-      <td>3</td>
-    </tr>
-    <tr>
-      <th>2016-02-08</th>
-      <td>-5.4137</td>
-      <td>-2.5826</td>
-      <td>3</td>
-    </tr>
-    <tr>
-      <th>2014-04-25</th>
-      <td>-5.1293</td>
-      <td>-0.8759</td>
-      <td>3</td>
-    </tr>
-  </tbody>
-</table></div></figure></div><img alt="../_images/6b291b2634d718f29a9d8ea624bbe139d3efdc22855d5e2e71340b54b3bb86a5.png" src="../_images/6b291b2634d718f29a9d8ea624bbe139d3efdc22855d5e2e71340b54b3bb86a5.png" />
+<div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Số phiên gắn cờ theo phương pháp"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Số phiên gắn cờ theo phương pháp</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Hạng mục</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">count</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">ratio</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">evaluated_sessions</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">zscore</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.700</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">isolation_forest</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">85</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,05</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.700</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">stl_residual</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">51</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,03</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1.700</td></tr></tbody></table></div></figure></div><div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Độ chồng lấn Jaccard"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Độ chồng lấn Jaccard</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">Hạng mục</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">zscore</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">isolation_forest</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">stl_residual</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">zscore</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">isolation_forest</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,0543</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500">stl_residual</th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,0543</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1</td></tr></tbody></table></div></figure></div><div class="output text_html"><figure class="result-table-wrap" style="margin:1rem 0 1.75rem"><div class="result-table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="Biến động Visa và ba mã đối chiếu ở các phiên được thảo luận"><table class="result-table" style="width:100%;border-collapse:collapse;margin:0"><caption style="caption-side:top;text-align:left;padding:0 0 .55rem;font-weight:600">Biến động Visa và ba mã đối chiếu ở các phiên được thảo luận</caption><thead><tr><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">date</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">visa_log_return_pct</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">peer_median_log_return_pct</th><th scope="col" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:600">peer_same_direction</th></tr></thead><tbody><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500"><time datetime="2014-10-30" style="white-space:nowrap">2014-10-30</time></th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">9,7527</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,4518</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500"><time datetime="2013-07-31" style="white-space:nowrap">2013-07-31</time></th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-7,8368</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">0,7203</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">1</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500"><time datetime="2016-01-29" style="white-space:nowrap">2016-01-29</time></th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">7,1787</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3,8025</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500"><time datetime="2016-02-08" style="white-space:nowrap">2016-02-08</time></th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-5,4137</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-2,5826</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3</td></tr><tr><th scope="row" style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:left;font-weight:500"><time datetime="2014-04-25" style="white-space:nowrap">2014-04-25</time></th><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-5,1293</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">-0,8759</td><td style="padding:.5rem .75rem;border:0;border-bottom:1px solid var(--pst-color-border, var(--jp-border-color2, #d0d7de));vertical-align:top;text-align:right;white-space:nowrap">3</td></tr></tbody></table></div></figure></div><img alt="../_images/6b291b2634d718f29a9d8ea624bbe139d3efdc22855d5e2e71340b54b3bb86a5.png" src="../_images/6b291b2634d718f29a9d8ea624bbe139d3efdc22855d5e2e71340b54b3bb86a5.png" />
 <div class="output text_html"><details class="run-log"><summary>Nhật ký thực thi và số liệu chi tiết</summary><pre>zscore  isolation_forest  stl_residual
 zscore               1.0          0.000000      0.000000
 isolation_forest     0.0          1.000000      0.054264
