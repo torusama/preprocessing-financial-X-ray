@@ -59,14 +59,15 @@ def render_table(table, caption, *, index_label=None, percent_columns=()):
         for dtype in table.dtypes
     ]
     percentages = [column in percent_columns for column in table.columns]
+    alignments = ["right" if is_numeric else "left" for is_numeric in numeric]
+    header_alignments = ["left", *alignments] if has_index else alignments
     cell_styles = [
-        f"{CELL_STYLE};text-align:right;white-space:nowrap" if is_numeric
-        else f"{CELL_STYLE};text-align:left"
-        for is_numeric in numeric
+        f"{CELL_STYLE};text-align:{alignment}" + (";white-space:nowrap" if is_numeric else "")
+        for alignment, is_numeric in zip(alignments, numeric, strict=True)
     ]
     header = "".join(
-        f'<th scope="col" style="{CELL_STYLE};text-align:left;font-weight:600">{escape(label)}</th>'
-        for label in headers
+        f'<th scope="col" style="{CELL_STYLE};text-align:{alignment};font-weight:600">{escape(label)}</th>'
+        for label, alignment in zip(headers, header_alignments, strict=True)
     )
     rows = []
     for label, values in zip(table.index, table.itertuples(index=False, name=None)):

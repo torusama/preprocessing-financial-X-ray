@@ -1,4 +1,5 @@
 import os
+import re
 import unittest
 
 os.environ["OMP_NUM_THREADS"] = "2"
@@ -25,10 +26,19 @@ class PipelineTests(unittest.TestCase):
         header = html.split("<thead>", 1)[1].split("</thead>", 1)[0]
         self.assertEqual(header.count("<tr>"), 1)
         self.assertIn(">Class</th>", header)
+        self.assertEqual(re.findall(r"text-align:(left|right)", header), ["left", "right", "right"])
         self.assertIn("5.207</td>", html)
         self.assertIn("74,39%</td>", html)
         self.assertIn("&lt;rare&gt;", html)
         self.assertEqual(counts.loc["No Finding", "ratio"], 0.743857)
+
+    def test_notebook_table_aligns_each_header_with_its_column_without_index(self):
+        values = pd.DataFrame({"method": ["Linear"], "score": [0.5], "passed": [True]})
+        html = render_table(values, "Mixed columns")
+        header, body = html.split("</thead>", 1)
+        expected = ["left", "right", "left"]
+        self.assertEqual(re.findall(r"text-align:(left|right)", header.split("<thead>", 1)[1]), expected)
+        self.assertEqual(re.findall(r"text-align:(left|right)", body), expected)
 
     def test_notebook_table_shows_daily_dates_without_midnight(self):
         times = pd.date_range("2016-12-23", periods=2, name="date")
