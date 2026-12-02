@@ -1,50 +1,36 @@
-# Tiền xử lý dữ liệu tài chính và ảnh X-quang
+# Tiền xử lý dữ liệu
 
-:::{container} book-intro
+Chuỗi thời gian tài chính và ảnh X-quang trong đồ án môn Khai thác dữ liệu
+của Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.
 
 **Võ Tấn An · MSSV 24127318**
 
-Môn Khai thác dữ liệu · Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM
+## Mục tiêu đồ án
 
-Với chuỗi giá, ta đo mức thay đổi sai số dự báo khi thêm đặc trưng thời gian.
-Với X-quang, ta dùng đối chứng phân loại để xem
-mỗi phép tiền xử lý ảnh hưởng thế nào đến lớp đa số và các lớp hiếm.
+Khảo sát dữ liệu gốc, xây dựng quy trình tiền xử lý và đo tác động của từng
+kỹ thuật qua thực nghiệm có đối chứng. Đồ án chọn chuỗi thời gian cho phần
+(a) và ảnh số cho phần (b). [Đề bài Tiền xử lý dữ liệu](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
 
-:::
+## Phần (a) · Chuỗi thời gian tài chính
 
-::::{grid} 1 1 2 2
-:class-container: book-paths
-:gutter: 3
+Phân tích **1.762 phiên** giá đóng cửa điều chỉnh của Visa (2010–2016). So sánh
+nội suy, kiểm định tính dừng, phân rã, phát hiện dị thường và dự báo phiên kế
+tiếp. Mở đầu tại chương [Khám phá chuỗi giá tài chính](time_series/01_eda.ipynb).
+Nguồn dữ liệu là [NYSE trên Kaggle](https://www.kaggle.com/datasets/dgawlik/nyse).
 
-:::{grid-item-card} Chuỗi thời gian tài chính
-:link: time_series/01_eda
-:link-type: doc
+## Phần (b) · Ảnh X-quang ngực
 
-Giá đóng cửa điều chỉnh của Visa trong **1.762 phiên** (2010–2016).
-Khảo sát chuỗi, nội suy, kiểm định tính dừng, phân rã và dự báo phiên kế tiếp.
-:::
+Khảo sát **7.000 ảnh một nhãn thuộc sáu lớp**. Đo tác động của thay đổi kích
+thước, không gian màu, chuẩn hóa và tăng cường dữ liệu trên cùng tập test.
+Mở đầu tại chương [Khám phá ảnh X-quang](image/01_eda.ipynb).
+Nguồn dữ liệu là [NIH Chest X-rays trên Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data).
 
-:::{grid-item-card} Ảnh X-quang ngực
-:link: image/01_eda
-:link-type: doc
+## Kết quả và tái lập
 
-**7.000 ảnh** thuộc **6 lớp** của NIH ChestX-ray14.
-Đo tác động của resize, không gian màu, chuẩn hóa và augmentation trên tập test cố định.
-:::
+- [Dự báo chuỗi thời gian](time_series/07_forecasting.ipynb) so sánh Random Forest với mốc lấy giá phiên hiện tại.
+- [Ablation ảnh](image/06_ablation_study.ipynb) báo Accuracy, F1-macro và recall từng lớp.
+- [Tổng kết và giới hạn](report.md) đối chiếu kết quả của cả hai phần.
 
-::::
-
-## Đọc kết quả
-
-- [Dự báo Random Forest](time_series/07_forecasting.ipynb) so với lấy giá phiên hiện tại.
-- [Ablation ảnh](image/06_ablation_study.ipynb) với Accuracy, F1-macro và recall từng lớp.
-- [Tổng kết và giới hạn](report.md) trình bày điều thực nghiệm đo được và các giới hạn của dữ liệu.
-
-## Chạy lại
-
-Mỗi chương tự nạp dữ liệu. Lệnh `python -m src.setup` chuẩn bị dữ liệu và
-mô hình Kaggle trước khi chạy toàn bộ bằng `python -m src.build`.
-[Hướng dẫn cài đặt và tái lập trong README](https://github.com/torusama/preprocessing-financial-X-ray#c%C3%A0i-m%C3%B4i-tr%C6%B0%E1%BB%9Dng).
-
-Nguồn dữ liệu [NYSE trên Kaggle](https://www.kaggle.com/datasets/dgawlik/nyse)
-và [NIH Chest X-rays](https://www.kaggle.com/datasets/nih-chest-xrays/data).
+Mỗi chương là một notebook có thể chạy độc lập. Cài môi trường Python 3.11,
+chạy `python -m src.setup` để chuẩn bị dữ liệu và `python -m src.build`
+để chạy toàn bộ notebook và dựng book. [Hướng dẫn trong README](https://github.com/torusama/preprocessing-financial-X-ray#ch%E1%BA%A1y-l%E1%BA%A1i-t%E1%BB%AB-repository).
