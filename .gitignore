@@ -12,3 +12,13 @@ access_token
 .env
 logs/
 *.log
+
+# kế hoạch cũ giữ cục bộ
+/docs/experiment_design.md
+
+# kết quả sinh khi chạy, giữ hai bảng từ job GPU riêng
+/results/*
+!/results/metrics/
+/results/metrics/*
+!/results/metrics/image_gpu_by_class.csv
+!/results/metrics/image_gpu_test.csv

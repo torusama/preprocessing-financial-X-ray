@@ -1,5 +1,0 @@
-color_space,features,constant_features,pca50_variance
-grayscale,4096,0,0.90642154
-rgb,12288,0,0.90641904
-hsv,12288,8192,0.9064176
-lab,12288,8192,0.9035116

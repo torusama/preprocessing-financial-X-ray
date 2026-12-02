@@ -80,7 +80,8 @@ python -m src.run --part image
 python -m unittest discover -s tests -v
 ```
 
-`src.run` chạy thực nghiệm và lưu bảng, hình trong `results/`.
+`src.run` chạy thực nghiệm và tạo bảng CSV ở `results/metrics/` cùng biểu
+đồ PNG ở `results/figures/`.
 Thêm `--retrain` để huấn luyện lại các model chính trong môi trường đủ RAM.
 
 ### Thư viện
@@ -118,7 +119,7 @@ Phân tích và giới hạn của từng phép đánh giá nằm trong
 | --- | --- |
 | [book/](book/) | 16 notebook, mục lục và báo cáo tổng kết |
 | [src/](src/) | Tải dữ liệu, phân tích chuỗi, xử lý ảnh, đánh giá và build |
-| [results/metrics/](results/metrics/) · [results/figures/](results/figures/) | Bảng số liệu CSV và biểu đồ PNG |
+| `results/` | Đầu ra tạo cục bộ khi chạy thí nghiệm hoặc build. Git giữ hai bảng từ job GPU. |
 | [scripts/](scripts/) · [kaggle/](kaggle/) | Chuẩn bị dữ liệu, đóng gói và chạy các job Kaggle |
 | [tests/](tests/) | Kiểm thử công thức, chuẩn hóa và đặc trưng dự báo |
 
@@ -128,7 +129,8 @@ Nhánh `main` giữ nguồn. GitHub Pages phục vụ HTML từ thư mục gốc
 `gh-pages`. Khi xuất bản một lần build mới, đưa nội dung
 `book/_build/html/` và tệp `.nojekyll` vào nhánh đó. Workflow
 **Verify Jupyter Book build** kiểm tra build trên GitHub Actions với secret
-`KAGGLE_API_TOKEN` có quyền đọc. Dữ liệu, model và token ở ngoài Git.
+`KAGGLE_API_TOKEN` có quyền đọc. Dữ liệu, model, log và đầu ra build cục bộ
+được bỏ qua bằng [.gitignore](.gitignore).
 
 <details>
 <summary>Lệnh dành cho người duy trì tài nguyên Kaggle</summary>
