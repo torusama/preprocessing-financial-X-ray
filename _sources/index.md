@@ -33,4 +33,4 @@ Nguồn dữ liệu là [NIH Chest X-rays trên Kaggle](https://www.kaggle.com/d
 
 Mỗi chương là một notebook có thể chạy độc lập. Cài môi trường Python 3.11,
 chạy `python -m src.setup` để chuẩn bị dữ liệu và `python -m src.build`
-để chạy toàn bộ notebook và dựng book. [Hướng dẫn trong README](https://github.com/torusama/preprocessing-financial-X-ray#ch%E1%BA%A1y-l%E1%BA%A1i-t%E1%BB%AB-repository).
+để chạy toàn bộ notebook và dựng book. [Hướng dẫn chạy lại](https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai).
