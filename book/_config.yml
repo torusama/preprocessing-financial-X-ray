@@ -13,6 +13,19 @@ repository:
 html:
   use_repository_button: true
 sphinx:
+  recursive_update: true
   config:
     language: en
     nb_execution_raise_on_error: true
+    html_sidebars:
+      "**": [sbt-sidebar-nav.html]
+    html_theme_options:
+      logo:
+        text: Tiền xử lý dữ liệu
+      navbar_start: [navbar-logo]
+      navbar_persistent: [search-button-field]
+      navbar_end: [theme-switcher]
+      article_header_start: [breadcrumbs]
+      secondary_sidebar_items: []
+      home_page_in_toc: true
+      search_bar_text: Tìm trong book

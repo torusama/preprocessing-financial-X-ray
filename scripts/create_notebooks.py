@@ -175,7 +175,7 @@ def write_notebook(path, title, theory, setup, code, discussion, interpretation=
     experiment = "with capture_output(stderr=False) as experiment_run:\n" + textwrap.indent(experiment, "    ")
     presentation = textwrap.dedent(presentation).strip() + "\nshow_run(experiment_run)"
     notebook.cells = [
-        nbformat.v4.new_markdown_cell(f"# {title}\n\n**{question}**\n\n## Thiết kế thực nghiệm\n\n{theory}"),
+        nbformat.v4.new_markdown_cell(f"# {title}\n\n{question}\n\n## Thiết kế thực nghiệm\n\n{theory}"),
         nbformat.v4.new_code_cell(initialization, metadata={"tags": ["hide-input"]}),
         nbformat.v4.new_code_cell(experiment),
         nbformat.v4.new_markdown_cell("## Kết quả"),
