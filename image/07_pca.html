@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1ef3f4bb" />
@@ -427,6 +427,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thiet-ke-thuc-nghiem">Thiết kế thực nghiệm</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua">Kết quả</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-va-gioi-han">Phân tích và giới hạn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ma-nguon-va-tai-nguyen">Mã nguồn và tài nguyên</a></li>
 </ul>
             </nav>
         </div>
@@ -451,7 +452,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># tìm thư mục gốc khi mở notebook từ một thư mục con</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -489,7 +490,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">capture_output</span><span class="p">(</span><span class="n">stderr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">experiment_run</span><span class="p">:</span>
     <span class="c1"># PCA chỉ dùng mô tả dữ liệu, không đưa đặc trưng fit toàn tập vào phân loại</span>
     <span class="n">pca_thresholds</span> <span class="o">=</span> <span class="n">image_processing</span><span class="o">.</span><span class="n">run_image_pca</span><span class="p">(</span><span class="n">image_manifest</span><span class="p">)</span>
 </pre></div>
@@ -506,7 +507,7 @@
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">pca_thresholds</span><span class="p">,</span> <span class="s2">"Số thành phần theo ngưỡng phương sai tích lũy"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_table</span><span class="p">(</span><span class="n">pca_thresholds</span><span class="p">,</span> <span class="s2">"Số thành phần theo ngưỡng phương sai tích lũy"</span><span class="p">)</span>
 <span class="n">show_run</span><span class="p">(</span><span class="n">experiment_run</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -524,6 +525,14 @@
 <section id="phan-tich-va-gioi-han">
 <h2>Phân tích và giới hạn<a class="headerlink" href="#phan-tich-va-gioi-han" title="Link to this heading">#</a></h2>
 <p>PCA tối đa hóa phương sai chung, có thể chủ yếu mô tả độ sáng, hình dạng ngực và khác biệt thu nhận. Cụm theo nhãn không tách rõ không có nghĩa ảnh không có thông tin bệnh lý. t-SNE làm biến dạng khoảng cách toàn cục và phụ thuộc tham số, nên dùng hình để khảo sát thay vì coi là điểm số phân loại. Tập PCA gồm cả train/test chỉ trong EDA mô tả.</p>
+</section>
+<section id="ma-nguon-va-tai-nguyen">
+<h2>Mã nguồn và tài nguyên<a class="headerlink" href="#ma-nguon-va-tai-nguyen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/book/image/07_pca.ipynb">Notebook trên GitHub</a> · <a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray">Repository</a> · <a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai">Cài đặt và chạy lại</a>.</p></li>
+<li><p>Nguồn dữ liệu gốc <a class="reference external" href="https://www.kaggle.com/datasets/nih-chest-xrays/data">NIH Chest X-rays</a>. <a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data">Gói dữ liệu dùng trong bài, notebook v2</a>.</p></li>
+<li><p><a class="reference external" href="https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2">Bộ model và manifest Kaggle v2</a> · <a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/artifacts.json">Phiên bản và SHA-256</a>.</p></li>
+</ul>
 </section>
 </section>
 

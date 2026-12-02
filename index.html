@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=1ef3f4bb" />
@@ -412,6 +412,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-a-chuoi-thoi-gian-tai-chinh">Phần (a) · Chuỗi thời gian tài chính</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-b-anh-x-quang-nguc">Phần (b) · Ảnh X-quang ngực</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ket-qua-va-tai-lap">Kết quả và tái lập</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ma-nguon-va-tai-nguyen">Mã nguồn và tài nguyên</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chay-lai-bai">Chạy lại bài</a></li>
 </ul>
             </nav>
         </div>
@@ -428,6 +430,10 @@
 <p>Chuỗi thời gian tài chính và ảnh X-quang trong đồ án môn Khai thác dữ liệu
 của Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.</p>
 <p><strong>Võ Tấn An · MSSV 24127318</strong></p>
+<p><a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray">GitHub mã nguồn</a> ·
+<a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book">Notebook</a> ·
+<a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data">Dữ liệu đã chuẩn bị</a> ·
+<a class="reference external" href="https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2">Model đã huấn luyện</a></p>
 <section id="muc-tieu-do-an">
 <h2>Mục tiêu đồ án<a class="headerlink" href="#muc-tieu-do-an" title="Link to this heading">#</a></h2>
 <p>Khảo sát dữ liệu gốc, xây dựng quy trình tiền xử lý và đo tác động của từng
@@ -455,9 +461,56 @@ Nguồn dữ liệu là <a class="reference external" href="https://www.kaggle.c
 <li><p><a class="reference internal" href="image/06_ablation_study.html"><span class="std std-doc">Ablation ảnh</span></a> báo Accuracy, F1-macro và recall từng lớp.</p></li>
 <li><p><a class="reference internal" href="report.html"><span class="std std-doc">Tổng kết và giới hạn</span></a> đối chiếu kết quả của cả hai phần.</p></li>
 </ul>
-<p>Mỗi chương là một notebook có thể chạy độc lập. Cài môi trường Python 3.11,
-chạy <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">src.setup</span></code> để chuẩn bị dữ liệu và <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">src.build</span></code>
-để chạy toàn bộ notebook và dựng book. <a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai">Hướng dẫn chạy lại</a>.</p>
+</section>
+<section id="ma-nguon-va-tai-nguyen">
+<h2>Mã nguồn và tài nguyên<a class="headerlink" href="#ma-nguon-va-tai-nguyen" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tài nguyên</p></th>
+<th class="head"><p>Nội dung và phiên bản</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray">GitHub repository</a></p></td>
+<td><p>Mã Python, nguồn Jupyter Book và lịch sử thực hiện</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book/time_series">Notebook chuỗi thời gian</a> · <a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/tree/main/book/image">Notebook ảnh</a></p></td>
+<td><p>16 file <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> có code, bảng, hình và phân tích</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-data">Gói dữ liệu Kaggle</a></p></td>
+<td><p>Notebook v2 xuất 14 ZIP chứa 7.000 ảnh gốc, metadata và bảng giá</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.kaggle.com/datasets/vtan2405/preprocessing-financial-xray-models/versions/2">Bộ model Kaggle v2</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">models_bundle.bin</span></code> chứa model, cấu hình và manifest chia train/test</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-training">Job huấn luyện chính</a></p></td>
+<td><p>Notebook v4 huấn luyện Random Forest và Logistic Regression trên CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.kaggle.com/code/vtan2405/preprocessing-financial-xray-accuracy">Thử nghiệm DenseNet GPU</a></p></td>
+<td><p>Notebook v1 có checkpoint và bảng kết quả của thử nghiệm bổ sung</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/artifacts.json">Phiên bản và SHA-256</a></p></td>
+<td><p>Định danh chính xác các phiên bản được tải và mã kiểm tra tài nguyên</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chay-lai-bai">
+<h2>Chạy lại bài<a class="headerlink" href="#chay-lai-bai" title="Link to this heading">#</a></h2>
+<p>Cài môi trường Python 3.11 theo README, sau đó chạy từ thư mục gốc repository.
+Đăng nhập Kaggle một lần trên máy.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>kaggle<span class="w"> </span>auth<span class="w"> </span>login
+python<span class="w"> </span>-m<span class="w"> </span>src.setup
+python<span class="w"> </span>-m<span class="w"> </span>src.build
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">src.setup</span></code> tải dữ liệu và model theo phiên bản trong <code class="docutils literal notranslate"><span class="pre">artifacts.json</span></code>.
+<code class="docutils literal notranslate"><span class="pre">src.build</span></code> thực thi cả 16 notebook theo mục lục và xuất
+<code class="docutils literal notranslate"><span class="pre">book/_build/html/index.html</span></code>. Để chạy một chương, dùng <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">notebook</span></code>,
+mở file <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>, chọn môi trường ảo rồi <strong>Run All</strong>.
+<a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray/blob/main/README.vi.md#chay-lai">Hướng dẫn cài đặt tiếng Việt</a> ·
+<a class="reference external" href="https://github.com/torusama/preprocessing-financial-X-ray#quick-start">English quick start</a>.</p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
