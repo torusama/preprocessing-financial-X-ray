@@ -7,7 +7,9 @@
 </p>
 
 <p align="center">
-  <code>Python 3.11</code> · <code>Jupyter Book</code> · <code>scikit-learn</code>
+  <img src=".github/badges/python.svg" alt="Python 3.11" height="20">
+  <img src=".github/badges/jupyter-book.svg" alt="Jupyter Book 1.x" height="20">
+  <img src=".github/badges/scikit-learn.svg" alt="scikit-learn 1.6" height="20">
 </p>
 
 <p align="center">Võ Tấn An · MSSV 24127318 · Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM</p>
