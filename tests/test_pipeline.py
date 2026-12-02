@@ -9,11 +9,34 @@ import pandas as pd
 import statsmodels.api as sm
 
 from src.image import image_quality, perceptual_hash, normalization_parameters, normalize_images
+from src.notebook import render_table
 from src.time_series import phillips_perron, causal_stl_features, calendar_rolling_features
 
 
 # kiểm tra các phép tính dễ sai và điều kiện không đọc dữ liệu tương lai
 class PipelineTests(unittest.TestCase):
+    # nhãn hàng nằm cùng hàng với tên cột, dữ liệu số chỉ đổi cách hiển thị
+    def test_notebook_table_formats_labels_and_percentages(self):
+        counts = pd.DataFrame(
+            {"count": [5207, 96], "ratio": [0.743857, 0.013714]},
+            index=pd.Index(["No Finding", "<rare>"], name="label"),
+        )
+        html = render_table(counts, "Class counts", index_label="Class", percent_columns=("ratio",))
+        header = html.split("<thead>", 1)[1].split("</thead>", 1)[0]
+        self.assertEqual(header.count("<tr>"), 1)
+        self.assertIn(">Class</th>", header)
+        self.assertIn("5.207</td>", html)
+        self.assertIn("74,39%</td>", html)
+        self.assertIn("&lt;rare&gt;", html)
+        self.assertEqual(counts.loc["No Finding", "ratio"], 0.743857)
+
+    def test_notebook_table_shows_daily_dates_without_midnight(self):
+        times = pd.date_range("2016-12-23", periods=2, name="date")
+        table = pd.DataFrame({"Value": [1, 2]}, index=times)
+        html = render_table(table, "Daily features")
+        self.assertIn('<time datetime="2016-12-23" style="white-space:nowrap">2016-12-23</time>', html)
+        self.assertNotIn("00:00:00", html)
+
     # đối chiếu PP với ví dụ dữ liệu macrodata trong tài liệu arch
     def test_phillips_perron_reference(self):
         macrodata = sm.datasets.macrodata.load().data

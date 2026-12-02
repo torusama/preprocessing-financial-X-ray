@@ -57,13 +57,19 @@ PRESENTATION = {
         annual = read_metrics("ts_eda_by_year").rename(columns={
             "last_close": "Giá cuối năm", "daily_log_return_std": "Độ lệch chuẩn log-return"
         })
-        show_table(annual, "Giá cuối năm và biến động ngày")
+        show_table(annual, "Giá cuối năm và biến động ngày", index_label="Năm",
+                   percent_columns=("Độ lệch chuẩn log-return",))
         show_table(read_metrics("ts_eda_lag_summary"), "Tự tương quan của giá và log-return")
         ''',
     ),
     "time_series/02_interpolation.ipynb": (
         "Khi che 5% quan sát, phép nội suy nào khôi phục giá Visa sát nhất?",
-        'show_table(interpolation_scores.sort_values("rmse"), "Sai số và Ljung–Box trên 88 điểm bị che")',
+        '''
+        interpolation_summary = interpolation_scores.sort_values("rmse").rename(columns={
+            "mae": "MAE", "rmse": "RMSE", "restored": "Số điểm", "lb_stat": "Ljung–Box", "lb_pvalue": "p-value",
+        })
+        show_table(interpolation_summary, "Sai số và Ljung–Box trên 88 điểm bị che", index_label="Phương pháp")
+        ''',
     ),
     "time_series/03_stationarity.ipynb": (
         "Biến đổi nào khiến cả ADF, KPSS và Phillips–Perron cùng ủng hộ tính dừng?",
@@ -72,7 +78,7 @@ PRESENTATION = {
         show_table(pvalues.rename(columns={
             "adf_pvalue": "p ADF", "kpss_pvalue": "p KPSS", "pp_pvalue": "p PP",
             "stationary_agreement": "Cùng ủng hộ tính dừng",
-        }), "Kết quả ở mức ý nghĩa 0,05")
+        }), "Kết quả ở mức ý nghĩa 0,05", index_label="Chuỗi")
         ''',
     ),
     "time_series/04_decomposition.ipynb": (
@@ -108,7 +114,7 @@ PRESENTATION = {
         "Lịch sử của mã nào bổ sung thông tin dự báo cho mã khác sau hiệu chỉnh nhiều kiểm định?",
         '''
         granger_matrix = granger_scores.pivot(index="source", columns="target", values="adjusted_pvalue")
-        show_table(granger_matrix, "P-value sau hiệu chỉnh FDR · hàng nguồn, cột đích")
+        show_table(granger_matrix, "P-value sau hiệu chỉnh FDR", index_label="Nguồn → đích")
         ''',
     ),
     "image/01_eda.ipynb": (
@@ -116,14 +122,26 @@ PRESENTATION = {
         '''
         show_table(class_counts.rename(columns={
             "count": "Số ảnh", "ratio": "Tỉ lệ trong mẫu", "ratio_to_smallest": "Gấp lớp ít nhất"
-        }), "Sáu lớp trong mẫu NIH")
-        show_table(duplicate_summary.T.rename(columns={0: "Giá trị"}), "Kiểm kê ảnh trùng và gần trùng")
-        show_table(read_metrics("image_split"), "Số ảnh theo lớp sau khi chia nhóm bệnh nhân")
+        }), "Sáu lớp trong mẫu NIH", index_label="Lớp", percent_columns=("Tỉ lệ trong mẫu",))
+        duplicates = duplicate_summary.T.rename(columns={0: "Giá trị"}, index={
+            "original_images": "Ảnh gốc", "exact_duplicates_removed": "Ảnh trùng đã loại",
+            "near_duplicate_pairs": "Cặp gần trùng", "near_duplicate_image_ratio": "Ảnh thuộc cặp gần trùng (%)",
+            "retained_images": "Ảnh giữ lại", "hamming_threshold": "Ngưỡng Hamming",
+        })
+        duplicates.loc["Ảnh thuộc cặp gần trùng (%)", "Giá trị"] *= 100
+        show_table(duplicates, "Kiểm kê ảnh trùng và gần trùng")
+        split_counts = read_metrics("image_split").rename(columns={"train": "Train", "test": "Test"})
+        show_table(split_counts[["Train", "Test"]], "Số ảnh theo lớp sau khi chia nhóm bệnh nhân", index_label="Lớp")
         ''',
     ),
     "image/02_resizing.ipynb": (
         "Giảm độ phân giải làm mất bao nhiêu chi tiết so với ảnh gốc?",
-        'show_table(resize_scores, "SSIM và PSNR trên 180 ảnh gốc")',
+        '''
+        resize_summary = resize_scores.set_axis(
+            ["SSIM trung bình", "SSIM độ lệch chuẩn", "PSNR trung bình (dB)", "PSNR độ lệch chuẩn (dB)"], axis=1
+        )
+        show_table(resize_summary, "SSIM và PSNR trên 180 ảnh gốc", index_label="Cỡ ảnh (px)")
+        ''',
     ),
     "image/03_color_space.ipynb": (
         "Biểu diễn nào giữ được nhiều phương sai nhất với 50 thành phần chính?",
@@ -140,10 +158,18 @@ PRESENTATION = {
     "image/06_ablation_study.ipynb": (
         "Khi chỉ đổi một bước xử lý, chỉ số phân loại và khả năng nhận diện từng lớp thay đổi ra sao?",
         '''
-        show_table(ablation_scores[["accuracy", "f1_macro", "balanced_accuracy", "converged"]],
-                   "11 cấu hình Logistic Regression trên cùng tập test")
-        show_table(advanced_scores, "Đối chứng bổ sung với PCA và mật độ cạnh")
-        show_table(validated_scores, "Mô hình đã chọn trên validation và mốc lớp đa số")
+        score_labels = {
+            "accuracy": "Accuracy", "f1_macro": "F1-macro", "balanced_accuracy": "Balanced accuracy",
+            "converged": "Hội tụ", "features": "Số đặc trưng",
+        }
+        ablation_table = ablation_scores[["accuracy", "f1_macro", "balanced_accuracy", "converged"]]
+        show_table(ablation_table.rename(columns=score_labels),
+                   "11 cấu hình Logistic Regression trên cùng tập test", index_label="Cấu hình",
+                   percent_columns=("Accuracy", "Balanced accuracy"))
+        show_table(advanced_scores.rename(columns=score_labels), "Đối chứng bổ sung với PCA và mật độ cạnh",
+                   index_label="Biểu diễn", percent_columns=("Accuracy", "Balanced accuracy"))
+        show_table(validated_scores.rename(columns=score_labels), "Mô hình đã chọn trên validation và mốc lớp đa số",
+                   index_label="Mô hình", percent_columns=("Accuracy", "Balanced accuracy"))
         ''',
     ),
     "image/07_pca.ipynb": (
